@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fool's Luck Studios — Math-Driven Worlds &amp; Multi-Modal Strategy RPGs</title>
+<meta name="description" content="Fool's Luck Studios is the independent studio of George Foley behind the Dual Worlds saga and Dual Realms: structured Lie-algebraic magic physics, MBTI lemniscate fractal dungeon hazards, and multi-modal strategy RPG design.">
+<meta property="og:title" content="Fool's Luck Studios — Structured Physics Magic &amp; Multi-Modal Strategy RPGs">
+<meta property="og:description" content="Explore the SL(2, R) &amp; Lie-algebraic magic engine, live MBTI lemniscate Julia-set dungeon hazard lab, Grimoire elemental wheels, and the Dual Worlds lore bible.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.foolsluckstudios.com/">
+<meta property="og:image" content="https://www.thefoolsluck.com/img/hero.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+@font-face {
+  font-family: "Alagard";
+  src: url("fonts/alagard.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson";
+  src: url("fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson";
+  src: url("fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("fonts/PixelifySans.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --bg: #0b0f21;
+  --bg-deep: #070a17;
+  --panel: #131932;
+  --panel-alt: #182040;
+  --edge: #2f3b69;
+  --brass: #e2b55a;
+  --brass-bright: #f5d482;
+  --brass-dim: #9b7a38;
+  --teal: #5fd6c8;
+  --neg: #e06c75;
+  --violet: #b68df5;
+  --ink: #f1ead8;
+  --ink-dim: #b4b9ce;
+  --mono: ui-monospace, "Cascadia Code", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.62 "Atkinson", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { color: var(--brass-bright); text-decoration: underline; }
+code, .eq {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: rgba(95, 214, 200, 0.08);
+  border: 1px solid rgba(95, 214, 200, 0.22);
+  color: #b7f2ea;
+  padding: 0.12em 0.42em;
+  border-radius: 5px;
+}
+
+/* Sticky studio navigation */
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(11, 15, 33, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--edge);
+}
+.nav-inner {
+  max-width: 1220px; margin: 0 auto; padding: 0.7rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  font-family: "Alagard", Georgia, serif;
+  font-size: 1.35rem; color: var(--brass); letter-spacing: 0.03em;
+  text-decoration: none !important; display: flex; align-items: center; gap: 0.55rem;
+}
+.brand-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle, var(--brass-bright), var(--brass-dim));
+  box-shadow: 0 0 10px var(--brass);
+}
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.15rem; font-size: 0.95rem; }
+.nav-links a { color: var(--ink-dim); text-decoration: none; font-weight: 700; }
+.nav-links a:hover { color: var(--brass-bright); }
+.nav-cta {
+  background: var(--brass); color: #161005 !important;
+  padding: 0.42rem 0.95rem; border-radius: 6px;
+  font-family: "Alagard", Georgia, serif; font-size: 1rem; letter-spacing: 0.02em;
+}
+.nav-cta:hover { background: var(--brass-bright); text-decoration: none !important; }
+
+/* Layout */
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 1.25rem; }
+section { padding: 4.4rem 0; border-bottom: 1px solid rgba(47, 59, 105, 0.65); }
+section.alt { background: linear-gradient(180deg, rgba(19, 25, 50, 0.55), rgba(11, 15, 33, 0.9)); }
+h1, h2, h3, h4 { font-family: "Alagard", Georgia, serif; font-weight: normal; line-height: 1.15; margin: 0 0 0.7rem; }
+h2 { font-size: clamp(2rem, 4.4vw, 3rem); color: var(--brass); }
+h3 { font-size: 1.45rem; color: var(--brass-bright); }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; font-weight: 700;
+  color: var(--teal); margin-bottom: 0.55rem; display: block;
+}
+.lead { max-width: 78ch; color: var(--ink-dim); font-size: 1.08rem; margin: 0 0 1.8rem; }
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 5.5rem 0 4.5rem;
+  background:
+    radial-gradient(ellipse at 72% 28%, rgba(95, 214, 200, 0.14), transparent 55%),
+    radial-gradient(ellipse at 25% 75%, rgba(226, 181, 90, 0.14), transparent 55%),
+    linear-gradient(180deg, rgba(7, 10, 23, 0.72), rgba(11, 15, 33, 0.96)),
+    url("https://www.thefoolsluck.com/img/hero.jpg") center/cover no-repeat;
+  border-bottom: 2px solid var(--brass-dim);
+}
+.hero-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 2.2rem; align-items: center; }
+.hero h1 { font-size: clamp(2.8rem, 6.2vw, 4.8rem); color: var(--brass); text-shadow: 0 4px 24px rgba(0,0,0,0.7); }
+.hero-sub { font-size: 1.22rem; color: var(--ink); max-width: 58ch; margin: 0.5rem 0 1.5rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin: 1.4rem 0 1.8rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.82rem 1.45rem; border-radius: 7px; font-weight: 700;
+  font-family: "Alagard", Georgia, serif; font-size: 1.18rem; letter-spacing: 0.02em;
+  background: var(--brass); color: #161005; border: 2px solid var(--brass);
+  cursor: pointer; text-decoration: none !important; transition: transform 0.12s, background 0.15s;
+}
+.btn:hover { background: var(--brass-bright); transform: translateY(-1px); }
+.btn.ghost { background: rgba(19, 25, 50, 0.78); color: var(--brass-bright); border-color: var(--brass-dim); }
+.btn.ghost:hover { border-color: var(--brass); background: rgba(226, 181, 90, 0.14); }
+.hero-card {
+  background: rgba(15, 20, 42, 0.88);
+  border: 2px solid var(--brass-dim);
+  border-radius: 12px; padding: 1.25rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+.hero-card img { border-radius: 8px; border: 1px solid var(--edge); margin-bottom: 0.9rem; width: 100%; }
+.stat-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; margin-top: 2rem;
+}
+.stat-box {
+  background: rgba(19, 25, 50, 0.85); border: 1px solid var(--edge); border-radius: 9px; padding: 0.95rem 1.1rem;
+}
+.stat-box strong { display: block; font-family: "Alagard", Georgia, serif; font-size: 1.35rem; color: var(--brass); }
+.stat-box span { font-size: 0.9rem; color: var(--ink-dim); }
+
+/* Cards & formula blocks */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.card {
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 1.35rem;
+}
+.card.brass { border-color: var(--brass-dim); }
+.formula {
+  background: var(--bg-deep); border-left: 3px solid var(--teal);
+  padding: 0.85rem 1rem; border-radius: 0 8px 8px 0;
+  font-family: var(--mono); font-size: 0.88rem; color: #d6f7f2;
+  overflow-x: auto; margin: 0.8rem 0;
+}
+.formula.neg { border-left-color: var(--neg); color: #f9d4d8; }
+.formula.brass { border-left-color: var(--brass); color: #faebca; }
+
+/* Interactive Lab Shell */
+.lab {
+  background: linear-gradient(180deg, #111730, #0d1226);
+  border: 2px solid var(--brass-dim); border-radius: 14px; padding: 1.6rem;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+  margin-top: 1.4rem;
+}
+.lab-top { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.6rem; align-items: start; }
+.preset-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.15rem; }
+.pill {
+  background: #1a2244; color: var(--ink); border: 1px solid var(--edge);
+  border-radius: 999px; padding: 0.42rem 0.9rem; font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: all 0.14s;
+}
+.pill:hover { border-color: var(--brass); color: var(--brass-bright); }
+.pill.active { background: var(--brass); color: #161005; border-color: var(--brass); }
+.pill.neg-active { background: var(--neg); color: #190709; border-color: var(--neg); }
+
+.slider-row { margin-bottom: 0.9rem; }
+.slider-head { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.22rem; }
+.slider-head b { color: var(--brass-bright); }
+.slider-head small { color: var(--ink-dim); font-family: var(--mono); }
+input[type="range"] { width: 100%; accent-color: var(--brass); cursor: pointer; }
+select {
+  background: #182040; color: var(--ink); border: 1px solid var(--edge);
+  border-radius: 6px; padding: 0.48rem 0.7rem; font: inherit; font-size: 0.95rem; width: 100%;
+}
+
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; margin-bottom: 1rem;
+}
+.metric {
+  background: var(--bg-deep); border: 1px solid var(--edge); border-radius: 8px; padding: 0.6rem 0.75rem;
+}
+.metric span { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-dim); }
+.metric strong { font-family: var(--mono); font-size: 1.05rem; color: var(--ink); }
+.badge {
+  display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.badge.resonant { background: rgba(226, 181, 90, 0.22); color: var(--brass-bright); border: 1px solid var(--brass); }
+.badge.suppressed { background: rgba(95, 214, 200, 0.18); color: var(--teal); border: 1px solid var(--teal); }
+.badge.sheared { background: rgba(182, 141, 245, 0.22); color: #d5baff; border: 1px solid var(--violet); }
+.badge.balanced { background: rgba(180, 185, 206, 0.16); color: var(--ink); border: 1px solid var(--edge); }
+
+.canvas-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem; }
+.canvas-box {
+  background: var(--bg-deep); border: 1px solid var(--edge); border-radius: 10px; padding: 0.75rem; text-align: center;
+}
+.canvas-box canvas { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 6px; display: block; }
+.canvas-box figcaption { font-size: 0.82rem; color: var(--ink-dim); margin-top: 0.5rem; }
+
+/* Grimoire Explorer */
+.grim-grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 1.5rem; align-items: start; }
+.wheel-wrap { text-align: center; }
+.wheel-wrap svg { max-width: 390px; width: 100%; height: auto; }
+.wheel-node { cursor: pointer; transition: transform 0.15s; }
+.wheel-node:hover circle { stroke-width: 3.5; }
+.match-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; margin-top: 0.9rem; }
+.mbar {
+  background: var(--bg-deep); border: 1px solid var(--edge); border-radius: 7px; padding: 0.45rem 0.65rem;
+}
+.mbar-top { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.25rem; }
+.mbar-track { height: 7px; background: #1c2444; border-radius: 99px; overflow: hidden; }
+.mbar-fill { height: 100%; border-radius: 99px; transition: width 0.2s; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin-top: 1.3rem; border: 1px solid var(--edge); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--panel); }
+th, td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid rgba(47, 59, 105, 0.55); }
+th { background: #192142; color: var(--brass-bright); font-family: "Alagard", Georgia, serif; font-size: 1.02rem; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: 0; }
+.tag-cre { color: var(--teal); font-weight: 700; }
+.tag-neg { color: var(--neg); font-weight: 700; }
+
+/* Media cards */
+.media-card {
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.media-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--edge); }
+.media-card.contain img { aspect-ratio: auto; object-fit: contain; background: #0c1022; }
+.media-body { padding: 1.05rem 1.15rem 1.2rem; }
+.media-body h3 { margin-bottom: 0.35rem; font-size: 1.3rem; }
+.media-body p { margin: 0; color: var(--ink-dim); font-size: 0.95rem; }
+
+/* Press & Footer */
+.cta-banner {
+  background:
+    radial-gradient(ellipse at top right, rgba(95, 214, 200, 0.16), transparent 60%),
+    linear-gradient(135deg, #161e3e, #10152d);
+  border: 2px solid var(--brass); border-radius: 14px; padding: 2.2rem;
+  display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 1.8rem; align-items: center;
+}
+footer {
+  padding: 2.4rem 0 3rem; background: var(--bg-deep); color: var(--ink-dim); font-size: 0.9rem;
+}
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
+
+@media (max-width: 960px) {
+  .hero-grid, .lab-top, .grim-grid, .cta-banner, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .canvas-pair, .match-bars { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span>Fool's Luck Studios</a>
+    <div class="nav-links">
+      <a href="#engine">Physics Engine</a>
+      <a href="#mbti-lab">MBTI &times; Julia Lab</a>
+      <a href="#grimoire-lab">Grimoire Wheels</a>
+      <a href="#multimodal">Multi-Modal Play</a>
+      <a href="#lore">Lore &amp; Maps</a>
+      <a class="nav-cta" href="https://www.thefoolsluck.com/#demo">Play Free Demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Independent Strategy RPG Studio &middot; Founded by George Foley</span>
+        <h1>Fool's Luck Studios</h1>
+        <p class="hero-sub">
+          We build tactics and strategy RPGs driven by <strong>real mathematical physics</strong> — where
+          Lie-algebraic sung magic, MBTI lemniscate fractal hazards, and interwoven multi-modal play loops
+          carry consistently from game to game across the <em>Dual Worlds</em> saga.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="https://www.thefoolsluck.com/#demo">Play Dual Realms Free in Browser</a>
+          <a class="btn ghost" href="#mbti-lab">Try the Live Math Labs &darr;</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://www.thefoolsluck.com/img/v2/hero_liftoff.gif" alt="The Fool's Luck airship lifting off into the clouds">
+        <div style="font-size:0.92rem; color:var(--ink-dim);">
+          <strong style="color:var(--brass-bright);">Flagship Title:</strong> <em>Dual Realms: Book One &mdash; The Journey of the Fool's Luck</em> (Beta 0.3.0). Play Chapter 1, the bullet-hell First Flight, and Map 1 free right in your browser &mdash; or download the full-fidelity Desktop Demo.
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat-box">
+        <strong>SL(2, &#8477;) &amp; G<sub>2</sub> / F<sub>4</sub></strong>
+        <span>Structured Lie-algebraic magic physics carried across every game</span>
+      </div>
+      <div class="stat-box">
+        <strong>MBTI &times; Julia K<sub>c</sub></strong>
+        <span>4-axis lemniscate party operators reshaping live dungeon hazards</span>
+      </div>
+      <div class="stat-box">
+        <strong>5 Interwoven Modes</strong>
+        <span>Tactics, bullet-hell flight, overworld, card cities &amp; ship raids</span>
+      </div>
+      <div class="stat-box">
+        <strong>Dual Worlds Saga</strong>
+        <span>80+ named characters &middot; 42 chimeras &middot; 9 Skywhales &middot; 42 dungeons</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. STRUCTURED MATHEMATICAL PHYSICS -->
+  <section id="engine">
+    <div class="wrap">
+      <span class="eyebrow">01 &middot; Core Studio Architecture</span>
+      <h2>Math as the Driver of Magic &amp; World Physics</h2>
+      <p class="lead">
+        Most RPGs wire elemental matchups and spell scaling with arbitrary spreadsheets that reset every sequel.
+        At Fool's Luck Studios, our magic engine (<strong>Information Precipitation Theory / IPT</strong>) models
+        elements, blends, choirs, and world hazards through <strong>continuous hyperbolic geometry in SL(2, &#8477;)</strong>
+        and the exceptional Lie algebra ladder (<strong>G<sub>2</sub> &rarr; F<sub>4</sub></strong>). Because the laws
+        are structural rather than ad-hoc, mastery earned in Book One carries straight into every future title in the saga.
+      </p>
+
+      <div class="grid-3">
+        <div class="card brass">
+          <h3>G<sub>2</sub> Roots as SL(2, &#8477;) Boosts</h3>
+          <p>
+            Each of the 6 primary elements sits at its exact 60&deg; sector on the G<sub>2</sub> wheel and acts as a
+            unit-determinant hyperbolic boost:
+          </p>
+          <div class="formula">M(&ell;, &theta;) = cosh(&ell;/2)&middot;I + sinh(&ell;/2)&middot;[[cos&theta;, sin&theta;], [sin&theta;, &minus;cos&theta;]]</div>
+          <p style="font-size:0.93rem; color:var(--ink-dim); margin:0;">
+            <strong>Creation</strong> uses short roots (<code>&ell; = 1</code>, rational).
+            <strong>Negation</strong> uses long roots (<code>&ell; = &radic;3</code>, irrational, turned <code>150&deg;</code>)
+            so every element's photographic negative bites cleanly. Geodesic length obeys
+            <code>|tr(M)| = 2&middot;cosh(&ell;/2)</code>, capped naturally at the genus-10 systole bound
+            <code>2&middot;arcosh(19) &approx; 7.274</code>.
+          </p>
+        </div>
+
+        <div class="card brass">
+          <h3>Non-Commutative Blends &amp; G&ouml;del Tax</h3>
+          <p>
+            Singing two elements composes matrices in order (<code>M = M<sub>1</sub> &middot; M<sub>2</sub>(&tau;)</code>)
+            coupled by Sound twist <code>&tau; = 0.35 rad</code> &mdash; so <strong>Fire &rarr; Water &ne; Water &rarr; Fire</strong>,
+            and opposite blends (Lightning, Steam, Paradox) shear into distinct weaves instead of cancelling to zero.
+          </p>
+          <div class="formula brass">score(A, B) = &frac12;(&ell;(A&middot;B<sup>&minus;1</sup>) &minus; &ell;(A&middot;B))<br>Archimedes drift = (60&deg; / &phi;) &approx; 37.1&deg;<br>G&ouml;del repeat tax = (26 / 27)<sup>k</sup></div>
+          <p style="font-size:0.93rem; color:var(--ink-dim); margin:0;">
+            Repeating identical casts incurs an irrational <strong>Archimedes screw &phi;-drift</strong> and the
+            <strong>26/27 G&ouml;del incompleteness tax</strong>, rewarding tactical adaptation over spamming one spell.
+          </p>
+        </div>
+
+        <div class="card brass">
+          <h3>The Three Forces &amp; F<sub>4</sub> Choir Bridges</h3>
+          <p>
+            Beyond the 6 elemental roots stand the <strong>Three Forces</strong> &mdash; Fenchel-Nielsen coordinates
+            plus living drive &mdash; and multi-singer company bridges governed by F<sub>4</sub> saturation (<code>dim(F<sub>4</sub>) = 52</code>):
+          </p>
+          <div class="formula">f(N) = N<sup>&phi;</sup> &middot; (1 + N / 52)<sup>&minus;1/&phi;</sup><br>&rarr; 2 voices: 303% | 3: 578% | 4: 911%</div>
+          <p style="font-size:0.93rem; color:var(--ink-dim); margin:0;">
+            <strong>Time (&ell;):</strong> conserves symplectic area (Creation doubles duration at half intensity; Negation collapses all area into 1 burst).
+            <strong>Sound (&tau;):</strong> halves deafened phase shear (<code>&pi;/2 &rarr; 0.5<sup>k</sup></code>).
+            <strong>Vita (V):</strong> wakes &amp; blooms in Creation, or draws <code>1.25<sup>n</sup></code> power at an Essence Burn cost in Negation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MBTI LEMNISCATE OPERATORS & LIVE JULIA-SET HAZARD LAB -->
+  <section class="alt" id="mbti-lab">
+    <div class="wrap">
+      <span class="eyebrow">02 &middot; Live Engine Lab &middot; scripts/core/hazards.gd</span>
+      <h2>MBTI Lemniscate Operators &amp; Fractal Dungeon Hazards</h2>
+      <p class="lead">
+        Who you bring into a dungeon physically reshapes its elemental hazards. Our hazard engine factors your
+        entering company into <strong>4 bounded MBTI coordinates</strong>, builds a bounded <strong>SL(2, &#8477;)
+        perturbation operator</strong>, composes it non-commutatively onto the dungeon's anchor holonomy, and maps
+        the resulting hyperbolic boost and <strong>Wigner rotation &phi;</strong> through the <strong>Mandelbrot
+        cardioid / lemniscate operator</strong> into a live <strong>filled Julia set K<sub>c</sub></strong>.
+      </p>
+
+      <div class="grid-4" style="margin-bottom:1.4rem;">
+        <div class="card">
+          <h4>1. Party MBTI Factoring</h4>
+          <p style="font-size:0.88rem; color:var(--ink-dim); margin:0;">
+            <code>E/I</code> = (Space &minus; Mind) / &Sigma; &middot; Platonic <code>0.7947</code><br>
+            <code>S/N</code> = (Earth &minus; Air) / &Sigma; &middot; Platonic <code>0.5774</code><br>
+            <code>T/F</code> = (Fire &minus; Water) / &Sigma; &middot; Platonic <code>0.3333</code><br>
+            <code>J/P</code> = (Creation &minus; Negation) / &Sigma;
+          </p>
+        </div>
+        <div class="card">
+          <h4>2. Bounded Party Operator</h4>
+          <p style="font-size:0.88rem; color:var(--ink-dim); margin:0;">
+            Projects <code>(E/I, S/N, T/F)</code> onto wheel angles, caps boost smoothly at
+            <code>L<sub>party</sub> = 0.72&middot;tanh(0.85|v|) &lt; 1</code> so the static dungeon remains the anchor,
+            and applies Negation turn <code>150&deg;&middot;&frac12;(1&minus;JP)</code>.
+          </p>
+        </div>
+        <div class="card">
+          <h4>3. Polar &amp; Wigner Shear</h4>
+          <p style="font-size:0.88rem; color:var(--ink-dim); margin:0;">
+            <code>M<sub>tot</sub> = M<sub>map</sub>&middot;M<sub>party</sub> = R(&phi;)&middot;B(L,&theta;)</code>.
+            Aligned parties push <code>L &ge; 1.18</code> (<strong>Resonant</strong>); opposed parties pull
+            <code>L &le; 0.82</code> (<strong>Suppressed</strong>); cross-angle parties induce Wigner rotation
+            <code>|&phi;| &ge; 5.5&deg;</code> (<strong>Sheared</strong>).
+          </p>
+        </div>
+        <div class="card">
+          <h4>4. Lemniscate &rarr; Julia K<sub>c</sub></h4>
+          <p style="font-size:0.88rem; color:var(--ink-dim); margin:0;">
+            <code>&lambda; = r&middot;e<sup>i(&theta;+2&phi;)</sup></code> feeds the cardioid map
+            <code>c = &lambda;/2 &minus; &lambda;&sup2;/4</code>. Smooth 24-iteration escape potential of
+            <code>z&sup2; + c</code> sculpts exact hazard tiles, harm scaling (<code>0.75&times;&ndash;1.25&times;</code>),
+            and 1/2/3-turn pulse cadence.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.8rem; margin-bottom:0.8rem;">
+          <h3 style="margin:0;">Interactive MBTI Lemniscate &rarr; Julia-Set Hazard Simulator</h3>
+          <span style="font-size:0.85rem; color:var(--teal); font-family:var(--mono);">Running exact hazards.gd math in real time</span>
+        </div>
+
+        <div class="preset-bar" id="mbti-presets">
+          <button class="pill active" data-preset="valorians">Example 1: Valorian Twins &amp; Stormspire (INTP)</button>
+          <button class="pill" data-preset="helios">Example 2: Helios Solar Vanguard (ESTJ &middot; Resonant)</button>
+          <button class="pill" data-preset="luna">Example 3: Luna's Negation Seekers (INFP &middot; Sheared Pulse)</button>
+          <button class="pill" data-preset="byverns">Example 4: Byvern Counter-Delvers (ENFJ &middot; Suppressed)</button>
+        </div>
+
+        <div class="lab-top">
+          <div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1.1rem;">
+              <div>
+                <label for="hz-el" style="display:block; font-size:0.84rem; color:var(--ink-dim); margin-bottom:0.25rem;">Dungeon Hazard Anchor</label>
+                <select id="hz-el">
+                  <option value="fire">Fire (90&deg; &middot; Cinder Keep)</option>
+                  <option value="water">Water (270&deg; &middot; Sea Cave)</option>
+                  <option value="earth">Earth (210&deg; &middot; Overgrown Temple)</option>
+                  <option value="air">Air (30&deg; &middot; Sky Observatory)</option>
+                  <option value="mind">Mind (330&deg; &middot; Stilled Corridor)</option>
+                  <option value="space">Space (150&deg; &middot; Deep Register)</option>
+                  <option value="lightning">Lightning (120&deg; Cartan Blend)</option>
+                  <option value="paradox">Paradox (240&deg; Cartan Blend)</option>
+                  <option value="steam">Steam (0&deg; Cartan Blend)</option>
+                </select>
+              </div>
+              <div>
+                <label for="hz-realm" style="display:block; font-size:0.84rem; color:var(--ink-dim); margin-bottom:0.25rem;">Hazard Realm</label>
+                <select id="hz-realm">
+                  <option value="creation">Creation (Short Root)</option>
+                  <option value="negation">Negation (+150&deg; Turn)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><span><b>I</b> (Mind) &harr; <b>E</b> (Space)</span><small id="val-ei">+0.00</small></div>
+              <input type="range" id="sl-ei" min="-1" max="1" step="0.05" value="-0.35">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span><b>N</b> (Air) &harr; <b>S</b> (Earth)</span><small id="val-sn">+0.00</small></div>
+              <input type="range" id="sl-sn" min="-1" max="1" step="0.05" value="-0.45">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span><b>F</b> (Water) &harr; <b>T</b> (Fire)</span><small id="val-tf">+0.00</small></div>
+              <input type="range" id="sl-tf" min="-1" max="1" step="0.05" value="0.25">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span><b>P</b> (Negation) &harr; <b>J</b> (Creation)</span><small id="val-jp">+0.00</small></div>
+              <input type="range" id="sl-jp" min="-1" max="1" step="0.05" value="-0.15">
+            </div>
+
+            <div id="mbti-explain" class="card" style="background:var(--bg-deep); margin-top:1rem; padding:0.95rem 1rem; font-size:0.9rem; color:var(--ink-dim);">
+              Loading tactical interpretation&hellip;
+            </div>
+          </div>
+
+          <div>
+            <div class="metrics-grid">
+              <div class="metric"><span>Party MBTI</span><strong id="m-mbti">INTP</strong></div>
+              <div class="metric"><span>Alignment</span><div id="m-state" style="margin-top:0.15rem;"></div></div>
+              <div class="metric"><span>Boost L / Wigner &phi;</span><strong id="m-lphi">1.00 / 0.0&deg;</strong></div>
+              <div class="metric"><span>Harm &amp; Cadence</span><strong id="m-harm">1.00&times; &middot; 1t</strong></div>
+            </div>
+            <div class="formula" id="m-cval" style="margin-top:0; margin-bottom:0.9rem; font-size:0.83rem;">
+              c = 0.000 + 0.000i
+            </div>
+            <div class="canvas-pair">
+              <figure class="canvas-box" style="margin:0;">
+                <canvas id="cv-julia" width="260" height="260"></canvas>
+                <figcaption>Filled Julia Set K<sub>c</sub> &amp; Lemniscate Contours (24 iters)</figcaption>
+              </figure>
+              <figure class="canvas-box" style="margin:0;">
+                <canvas id="cv-board" width="260" height="260"></canvas>
+                <figcaption id="board-cap">Live 10&times;10 Dungeon Footprint (top scored interior tiles)</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:1.5rem;">
+        <div class="card">
+          <h4>Worked Example: Counter-Attuning</h4>
+          <p style="font-size:0.92rem; color:var(--ink-dim); margin:0;">
+            Sending a Water/Air-heavy <strong>ENFJ</strong> squad into Cinder Keep's <strong>Fire (90&deg;)</strong>
+            hazard opposes the map's boost vector: <code>L</code> drops below <code>0.82</code> (<strong>Suppressed</strong>),
+            shrinking the active Julia footprint down toward <strong>18% of floor tiles</strong> and cutting hazard harm to
+            <strong>0.75&times;</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Worked Example: Wigner Shear Pulse</h4>
+          <p style="font-size:0.92rem; color:var(--ink-dim); margin:0;">
+            Entering with an orthogonal or Negation-leaning <strong>INFP</strong> party rotates the composed holonomy,
+            creating non-zero <strong>Wigner rotation |&phi;| &ge; 8&deg;&ndash;12&deg;</strong>. Instead of burning every
+            turn, the hazard <strong>shears into a 2-turn or 3-turn rhythmic pulse</strong> &mdash; opening tactical windows
+            for squads to sprint across on off-beats!
+          </p>
+        </div>
+        <div class="card">
+          <h4>Worked Example: Resonant Surge</h4>
+          <p style="font-size:0.92rem; color:var(--ink-dim); margin:0;">
+            Marching Emperor Helios's Fire/Creation <strong>ESTJ</strong> vanguard into a Fire floor drives
+            <code>L &ge; 1.18</code> (<strong>Resonant</strong>): the Julia island expands up to <strong>48% of tiles</strong>
+            at <strong>1.25&times; harm</strong> &mdash; dangerous to unattuned foes, yet weaponizable by Fire-warded units!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GRIMOIRE ELEMENTAL WHEELS, 15 BLENDS & 12 SHAPES -->
+  <section id="grimoire-lab">
+    <div class="wrap">
+      <span class="eyebrow">03 &middot; Live Grimoire Explorer &middot; data/weaves.json &amp; ipt_math.gd</span>
+      <h2>The Grimoire: Elemental Wheels, Blends, Negations &amp; Shapes</h2>
+      <p class="lead">
+        Every spell in <em>Dual Realms</em> is a sung composition built on three brass wheels:
+        <strong>6 Primary Elements</strong> (forming <strong>15 Harmonic Blends</strong> and <strong>21 photographic-negative
+        Negation counterparts</strong>), <strong>12 Musical Shapes</strong>, <strong>3 Voice Intensities</strong> (Quiet, Full, Deep),
+        and optional <strong>Time</strong> or <strong>Vita</strong> Forces. Click any element or pair below to compose a real song
+        and inspect its exact <code>SL(2, &#8477;)</code> matchup math.
+      </p>
+
+      <div style="margin-bottom:1.4rem;">
+        <img src="https://www.thefoolsluck.com/img/v2/grimoire.webp" alt="The in-game brass Grimoire wheels for elements, blends, and musical shapes" style="border-radius:10px; border:1px solid var(--brass-dim); width:100%;">
+      </div>
+
+      <div class="lab">
+        <div class="grim-grid">
+          <div class="wheel-wrap">
+            <h3 style="margin-bottom:0.35rem;">Click 1 or 2 Elements on the G<sub>2</sub> Wheel</h3>
+            <p style="font-size:0.86rem; color:var(--ink-dim); margin:0 0 0.8rem;">
+              Order matters! Click a first thread (gold ring), then a second (teal ring) to compose a blend &mdash; or click the same element again for a pure Double resonance.
+            </p>
+            <svg id="grim-wheel" viewBox="0 0 380 380" role="img" aria-label="Interactive G2 Elemental Wheel"></svg>
+            <div style="display:flex; justify-content:center; gap:0.6rem; flex-wrap:wrap; margin-top:0.65rem;">
+              <button class="pill active" id="btn-cre">Creation Realm (&ell; = 1)</button>
+              <button class="pill" id="btn-neg">Negation Realm (&ell; = &radic;3, +150&deg;)</button>
+              <button class="pill" id="btn-swap" title="Reverse blend order to see non-commutative shift">Swap Order (A&harr;B)</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.65rem; margin-bottom:1rem;">
+              <div>
+                <label for="gr-shape" style="display:block; font-size:0.8rem; color:var(--ink-dim); margin-bottom:0.2rem;">Musical Shape</label>
+                <select id="gr-shape"></select>
+              </div>
+              <div>
+                <label for="gr-voice" style="display:block; font-size:0.8rem; color:var(--ink-dim); margin-bottom:0.2rem;">Voice</label>
+                <select id="gr-voice">
+                  <option value="quiet">Quiet (low Strain)</option>
+                  <option value="full" selected>Full (balanced)</option>
+                  <option value="deep">Deep (high Strain / wide)</option>
+                </select>
+              </div>
+              <div>
+                <label for="gr-force" style="display:block; font-size:0.8rem; color:var(--ink-dim); margin-bottom:0.2rem;">Force Thread</label>
+                <select id="gr-force">
+                  <option value="none">None (Pure Sound Carrier)</option>
+                  <option value="time">Time (Symplectic Area)</option>
+                  <option value="vita">Vita (Living Drive / Burn)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card" style="background:var(--bg-deep); border-color:var(--brass-dim);">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.6rem; flex-wrap:wrap;">
+                <h3 id="gr-title" style="margin:0; font-size:1.55rem;">Full Lightning Swell</h3>
+                <span id="gr-strain" style="font-family:var(--mono); font-size:0.88rem; color:var(--brass);">Strain: 35</span>
+              </div>
+              <p id="gr-desc" style="font-size:0.94rem; color:var(--ink-dim); margin:0.45rem 0 0.75rem;"></p>
+              <div class="grid-2" style="gap:0.7rem;">
+                <div style="background:rgba(95,214,200,0.07); border:1px solid rgba(95,214,200,0.28); border-radius:8px; padding:0.7rem 0.85rem;">
+                  <div class="tag-cre" style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em;">Creation Rider</div>
+                  <div id="gr-cre-rider" style="font-size:0.9rem; margin-top:0.2rem;"></div>
+                </div>
+                <div style="background:rgba(224,108,117,0.08); border:1px solid rgba(224,108,117,0.3); border-radius:8px; padding:0.7rem 0.85rem;">
+                  <div class="tag-neg" style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em;">Negation Counterpart</div>
+                  <div id="gr-neg-rider" style="font-size:0.9rem; margin-top:0.2rem;"></div>
+                </div>
+              </div>
+              <div id="gr-force-note" style="font-size:0.86rem; color:var(--brass-bright); margin-top:0.65rem;"></div>
+            </div>
+
+            <div style="margin-top:0.95rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; color:var(--ink-dim);">
+                <strong>Live SL(2, &#8477;) Matchup Multipliers (vs. Creation Defenders)</strong>
+                <span style="font-family:var(--mono); font-size:0.78rem;">clamp(1 + 0.25&middot;score, 0.25&times;, 2.00&times;)</span>
+              </div>
+              <div class="match-bars" id="gr-matches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete 15-Blend Creation vs Negation Table -->
+      <h3 style="margin-top:2.4rem;">All 15 Harmonic Blends &amp; Their Photographic-Negative Counterparts</h3>
+      <p style="color:var(--ink-dim); margin:0 0 0.7rem; max-width:78ch;">
+        Every two-element blend carries its own named status in <strong>Creation</strong> and flips into a distinct,
+        thematic <strong>Negation</strong> inversion when sung through the reductive realm (for example:
+        <em>Frost</em> freezes and turns targets Brittle; its Negation <em>Flashpoint</em> ignites explosive armor-shredding Scorch).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Blend</th>
+              <th>Primary Pair</th>
+              <th>Creation Effect</th>
+              <th>Negation Inversion</th>
+            </tr>
+          </thead>
+          <tbody id="blend-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- 12 Musical Shapes -->
+      <h3 style="margin-top:2.4rem;">The 12 Musical Shapes of the Grimoire</h3>
+      <div class="grid-4" id="shapes-grid" style="margin-top:0.9rem;"></div>
+    </div>
+  </section>
+
+  <!-- 4. MULTI-MODAL PLAY STYLES -->
+  <section class="alt" id="multimodal">
+    <div class="wrap">
+      <span class="eyebrow">04 &middot; Anti-Fatigue Design Philosophy</span>
+      <h2>Multi-Modal Play Styles Built to Prevent Systems Fatigue</h2>
+      <p class="lead">
+        Even great tactical RPGs can turn repetitive after 30 hours of identical grid fights. Fool's Luck Studios
+        designs every game as an <strong>interlocking loop of distinct play modes</strong> that all feed the exact
+        same cast, roster, inventory, and story &mdash; shifting tempo naturally so every hour feels fresh.
+      </p>
+
+      <div class="grid-2">
+        <article class="media-card">
+          <img src="https://www.thefoolsluck.com/img/v2/board_ch1.webp" alt="Multi-elevation isometric tactics in Stormspire Falls" loading="lazy">
+          <div class="media-body">
+            <h3>1. Multi-Elevation Isometric Tactics &amp; Sung Battles</h3>
+            <p>Command full companies across three-tier terrain with 14 weather states, stealth searchlights, overt pitch telegraphs, and sung harmonic clashes where order of spells and company Choir Bridges decide the line.</p>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <img src="https://www.thefoolsluck.com/img/v2/flight_ember.gif" alt="Bullet-hell Skywhale flight against the Ember Kaiju" loading="lazy">
+          <div class="media-body">
+            <h3>2. Bullet-Hell Skywhale &amp; Airship Flights</h3>
+            <p>Between maps you take the helm in <em>Hangry Hangry Sky Whales</em>: the three crew members you pick fire their own class cannons, swap who holds the helm for role skills, and harmonize Bridge Chords against Kaiju Skywhales and rival flagships.</p>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <img src="https://www.thefoolsluck.com/img/v2/map_coast.gif" alt="Living painted Stormspire Coast overworld map" loading="lazy">
+          <div class="media-body">
+            <h3>3. Living Overworlds, Lunar Eclipses &amp; Sky Raids</h3>
+            <p>Sail animated day/night maps where seasons turn, lunar Eclipse cycles tear open Eldritch Veil Rifts, and wandering faction airships patrol the skies &mdash; board them on live isometric decks to win their ships for your fleet.</p>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <img src="https://www.thefoolsluck.com/img/v2/circus.webp" alt="The Three Moons Circus Fleet camp hub" loading="lazy">
+          <div class="media-body">
+            <h3>4. Card Cities &amp; The Three Moons Circus Fleet</h3>
+            <p>Walk painted card cities (Sylvanheim, Rootharbor, and beyond) and moor beneath six floating circus balloons: tame and stable 42 chimera beasts, cook 46 regional dishes from timed culinary hunts, forge gear, dig relics, and customize your soundtrack.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. THE DUAL WORLDS LORE BIBLE, MAPS & ART -->
+  <section id="lore">
+    <div class="wrap">
+      <span class="eyebrow">05 &middot; Worldbuilding, Lore Bible &amp; Visual Scale</span>
+      <h2>The <em>Dual Worlds</em> Lore Bible, Maps &amp; Art</h2>
+      <p class="lead">
+        Every Fool's Luck Studios release draws from the original <strong><em>Dual Worlds</em> book saga</strong> &mdash;
+        a deep, dual-perspective canon spanning heroes, Memory Keepers, the Solar Empire, freebooter sky fleets,
+        ancient chimera ecosystems, and celestial Skywhales. Finish Book One from the heroes' side, unlock
+        <strong>The Empire's Road</strong> to live the war as Emperor Helios and Empress Luna, then unite every
+        character, rival, beast, and flagship in New Game Plus and the Epilogue Night Map.
+      </p>
+
+      <div class="grid-2" style="margin-bottom:1.3rem;">
+        <article class="media-card">
+          <img src="https://www.thefoolsluck.com/img/v2/map_empire_night.gif" alt="The Empire's Road nocturnal overworld map" loading="lazy">
+          <div class="media-body">
+            <h3>Two Sides of the War, Seven Living Maps</h3>
+            <p>Dedicated day and night overworld paintings for both Book One and Emperor Helios's campaign, culminating in the nocturnal Epilogue Map.</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="https://www.thefoolsluck.com/img/v2/scene_festival.gif" alt="Stormspire Blessing Festival under the Three Moons" loading="lazy">
+          <div class="media-body">
+            <h3>Painted Story Cinematics Under Three Moons</h3>
+            <p>Chapters open and close on painted, moving tableaux with multi-mood character portraits, stage direction, and full accessibility font scaling.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="media-card contain">
+          <img src="https://www.thefoolsluck.com/img/v2/cast_heroes.webp" alt="Framed portraits of the heroes and allies of Dual Realms" loading="lazy">
+          <div class="media-body">
+            <h3>80+ Named Characters Across Four Factions</h3>
+            <p>Valorians, Sky Captains, Byverns, Keepers, Imperial Court, Furies, Seers of Beit Kol, Pirates, and 56 regional road masters &mdash; each with dual classes, personality profiles, and portrait moods.</p>
+          </div>
+        </article>
+        <article class="media-card contain">
+          <img src="https://www.thefoolsluck.com/img/v2/fleet_empire.webp" alt="Nine Imperial Airships of Dual Realms" loading="lazy">
+          <div class="media-body">
+            <h3>Airship Fleets, 9 Skywhales &amp; 42 Chimera Beasts</h3>
+            <p>Nine playable imperial airships, six Circus Fleet balloons, nine elemental Skywhales, and 42 hybrid chimera species in Plain, Elemental, Elder, and Eldritch forms.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.2rem;">
+        <article class="media-card contain">
+          <img src="https://www.thefoolsluck.com/img/v2/skywhales.webp" alt="Nine elemental Skywhales" loading="lazy">
+          <div class="media-body">
+            <h3>The Nine Skywhales</h3>
+            <p>One for every song across both realms &mdash; battled in bullet-hell sky runs and recruitable in New Game Plus.</p>
+          </div>
+        </article>
+        <article class="media-card contain">
+          <img src="https://www.thefoolsluck.com/img/v2/beasts.webp" alt="Forty-two hybrid chimera beasts" loading="lazy">
+          <div class="media-body">
+            <h3>42 Chimera Beasts &amp; 46 Regional Dishes</h3>
+            <p>From Bull-Lions and Owl-Squirrels to Shark-Rhinos &mdash; hunt, tame, stable, deploy alongside singers, and cook with eight regional master chefs.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FLAGSHIP RELEASE & STUDIO CONTACT -->
+  <section class="alt" id="play">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div>
+          <span class="eyebrow">Playable Right Now &middot; Beta 0.3.0 + Free Demo</span>
+          <h2>Don't Just Watch a Trailer &mdash; Jump Straight In</h2>
+          <p style="color:var(--ink-dim); margin:0 0 1.25rem;">
+            Try <strong>Chapter 1: Stormspire Falls</strong>, the <strong>Byvern Balloon Bullet-Hell First Flight</strong>,
+            and all of <strong>Map 1: The Coast Below Stormspire</strong> (Sylvanheim, Rootharbor, 4 MBTI-fractal dungeons,
+            10 side events, and the Three Moons Circus Fleet) <strong>free right in your browser</strong> &mdash; or download
+            the full-fidelity lossless Desktop Demo for Windows, macOS, and Linux. Saves carry straight into Full Beta 0.3.0!
+          </p>
+          <div class="btn-row" style="margin:0;">
+            <a class="btn" href="https://www.thefoolsluck.com/#demo">Play Free Browser Demo</a>
+            <a class="btn ghost" href="https://omegcrash.itch.io/dual-realms-journey-of-the-fools-luck">Desktop Demo &amp; Full Game on itch.io</a>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(11,15,33,0.9); border-color:var(--edge);">
+          <h3 style="margin-bottom:0.65rem;">Studio Fact Sheet &amp; Links</h3>
+          <ul style="list-style:none; padding:0; margin:0; font-size:0.93rem; color:var(--ink-dim); display:grid; gap:0.45rem;">
+            <li><strong style="color:var(--ink);">Studio:</strong> Fool's Luck Studios (George Foley)</li>
+            <li><strong style="color:var(--ink);">Engine:</strong> Godot 4.3 + Custom IPT / Lie-Algebra Physics</li>
+            <li><strong style="color:var(--ink);">Flagship Site:</strong> <a href="https://www.thefoolsluck.com">www.thefoolsluck.com</a></li>
+            <li><strong style="color:var(--ink);">itch.io Studio Hub:</strong> <a href="https://omegcrash.itch.io">omegcrash.itch.io</a></li>
+            <li><strong style="color:var(--ink);">Updates &amp; Contact (X):</strong> <a href="https://x.com/DRTheFoolsLuck">@DRTheFoolsLuck</a></li>
+            <li><strong style="color:var(--ink);">Accessibility:</strong> Built-in Atkinson Hyperlegible &amp; OpenDyslexic fonts, scalable text, full controller support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; 2026 Fool's Luck Studios &middot; George Foley. Based on the <em>Dual Worlds</em> book saga. Built with Godot 4.3.</div>
+    <div style="display:flex; gap:1.1rem;">
+      <a href="https://www.thefoolsluck.com">Dual Realms Game Site</a>
+      <a href="https://omegcrash.itch.io">itch.io</a>
+      <a href="https://x.com/DRTheFoolsLuck">@DRTheFoolsLuck</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ===== Shared Exact IPTMath / Hazards Engine Constants (from ipt_math.gd & hazards.gd) =====
+  const DEG = Math.PI / 180;
+  const RAD = 180 / Math.PI;
+  const SYSTOLE_CAP = 2 * Math.acosh(19);
+  const NEG_SCALE = Math.sqrt(3);
+  const NEG_TURN = 150;
+  const BLEND_TWIST = 0.35;
+  const K_DAMAGE = 0.25;
+  const DYNAMIC_CAP = 0.72;
+  const JULIA_ITER = 24;
+  const PLATONIC = { ei: 0.7946544722917661, sn: 0.5773502691896257, tf: 0.3333333333333333 };
+
+  const ANGLES = { fire: 90, air: 30, mind: 330, water: 270, earth: 210, space: 150 };
+  const EL_META = {
+    fire:  { name: "Fire",  thread: "ember", color: "#ff7b4a", desc: "Heat and will: what burns, and what drives." },
+    air:   { name: "Air",   thread: "gale",  color: "#7be0ff", desc: "Breath and motion: wind, storm and the space between blows." },
+    mind:  { name: "Mind",  thread: "mind",  color: "#c58eff", desc: "I think, therefore I am: being through thought." },
+    water: { name: "Water", thread: "tide",  color: "#4da6ff", desc: "Flow and depth: what yields, and what wears all things down." },
+    earth: { name: "Earth", thread: "stone", color: "#c9a66b", desc: "Weight and stillness: stone, root and the patience of ground." },
+    space: { name: "Space", thread: "space", color: "#6ee7c8", desc: "Inner space, not the stars: the still, windowless monad behind thought." }
+  };
+  const ORDER_6 = ["fire", "air", "mind", "water", "earth", "space"];
+
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  const fposmod = (x, m) => ((x % m) + m) % m;
+  const matId = () => [1, 0, 0, 1];
+  const matMul = (a, b) => [
+    a[0]*b[0] + a[1]*b[2], a[0]*b[1] + a[1]*b[3],
+    a[2]*b[0] + a[3]*b[2], a[2]*b[1] + a[3]*b[3]
+  ];
+  const matInv = (m) => [m[3], -m[1], -m[2], m[0]];
+  const matTrace = (m) => m[0] + m[3];
+  const geoLen = (m) => {
+    const ht = Math.abs(matTrace(m)) * 0.5;
+    return ht <= 1 ? 0 : Math.min(SYSTOLE_CAP, 2 * Math.acosh(ht));
+  };
+  const boost = (len, thetaRad) => {
+    const l = clamp(len, 0, SYSTOLE_CAP);
+    const ch = Math.cosh(l * 0.5), sh = Math.sinh(l * 0.5);
+    const ct = Math.cos(thetaRad), st = Math.sin(thetaRad);
+    return [ch + sh*ct, sh*st, sh*st, ch - sh*ct];
+  };
+  const elHolonomy = (el, realm, tau = 0) => {
+    if (!(el in ANGLES)) return matId();
+    const neg = realm === "negation";
+    const deg = ANGLES[el] + (neg ? NEG_TURN : 0);
+    const l = neg ? NEG_SCALE : 1.0;
+    return boost(l, deg * DEG + tau);
+  };
+  const weaveHolonomy = (els, realm, tau = BLEND_TWIST) => {
+    let m = matId();
+    els.forEach((e, i) => { m = matMul(m, elHolonomy(e, realm, tau * i)); });
+    return m;
+  };
+  const holonomyScore = (a, b) => 0.5 * (geoLen(matMul(a, matInv(b))) - geoLen(matMul(a, b)));
+  const elementMult = (blowEls, br, targetEls, tr) => {
+    const bm = weaveHolonomy(blowEls, br, BLEND_TWIST);
+    const tm = weaveHolonomy(targetEls, tr, BLEND_TWIST);
+    return clamp(1.0 + K_DAMAGE * holonomyScore(bm, tm), 0.25, 2.0);
+  };
+  const polarDecomp = (m) => {
+    const phiRad = Math.atan2(m[2] - m[1], m[0] + m[3]);
+    const c = Math.cos(-phiRad), s = Math.sin(-phiRad);
+    const p = matMul([c, -s, s, c], m);
+    const L = 2 * Math.acosh(Math.max(1.0, 0.5 * (p[0] + p[3])));
+    const theta = L > 1e-5 ? fposmod(Math.atan2(p[1], 0.5 * (p[0] - p[3])) * RAD, 360) : 0;
+    return { L, theta, phi: phiRad * RAD };
+  };
+  const juliaPotential = (zx0, zy0, cRe, cIm) => {
+    let zx = zx0, zy = zy0;
+    for (let i = 0; i < JULIA_ITER; i++) {
+      const r2 = zx*zx + zy*zy;
+      if (r2 > 4.0) {
+        const mod = Math.max(2.0001, Math.sqrt(r2));
+        return i + 1 - Math.log(Math.max(1.0001, Math.log(mod))) / Math.LN2;
+      }
+      const nx = zx*zx - zy*zy + cRe;
+      zy = 2*zx*zy + cIm;
+      zx = nx;
+    }
+    return JULIA_ITER + 1 / (1 + zx*zx + zy*zy);
+  };
+
+  // =========================================================================
+  // LAB 1: MBTI LEMNISCATE -> SL(2, R) -> JULIA SET K_c HAZARD SIMULATOR
+  // =========================================================================
+  const PRESETS = {
+    valorians: { hz: "fire", realm: "creation", ei: -0.35, sn: -0.45, tf: 0.25, jp: -0.15,
+      note: "The Valorian Twins & Stormspire crew blend Creation and Negation with Mind/Air leanings &mdash; gently shifting the dungeon's Julia contour without triggering an extreme surge." },
+    helios:    { hz: "fire", realm: "creation", ei: 0.35,  sn: 0.20,  tf: 0.95, jp: 0.90,
+      note: "Emperor Helios's Solar Vanguard aligns squarely with Cinder Keep's Fire + Creation anchor: boost L surges past 1.18 (Resonant), expanding the hazard island and lifting harm toward 1.25&times;." },
+    luna:      { hz: "fire", realm: "creation", ei: -0.80, sn: -0.60, tf: -0.25, jp: -0.85,
+      note: "Empress Luna's Negation Seekers enter at a steep cross-angle (+150&deg; Negation turn), inducing strong Wigner rotation &phi; that shears the Fire hazard into a 2&ndash;3 turn rhythmic pulse!" },
+    byverns:   { hz: "fire", realm: "creation", ei: 0.20,  sn: -0.20, tf: -0.95, jp: 0.85,
+      note: "A Water-attuned ENFJ Byvern rescue party opposes Cinder Keep's Fire holonomy: L drops below 0.82 (Suppressed), shrinking the Julia hazard footprint down toward 18% of tiles at ~0.75&times; harm." }
+  };
+
+  const slEI = document.getElementById("sl-ei");
+  const slSN = document.getElementById("sl-sn");
+  const slTF = document.getElementById("sl-tf");
+  const slJP = document.getElementById("sl-jp");
+  const hzEl = document.getElementById("hz-el");
+  const hzRealm = document.getElementById("hz-realm");
+  const cvJulia = document.getElementById("cv-julia");
+  const cvBoard = document.getElementById("cv-board");
+  const ctxJ = cvJulia.getContext("2d");
+  const ctxB = cvBoard.getContext("2d");
+  let customNote = PRESETS.valorians.note;
+
+  const MAP_ANGLES = {
+    fire: 90, air: 30, mind: 330, water: 270, earth: 210, space: 150,
+    steam: 0, lightning: 120, paradox: 240
+  };
+  const HZ_COLORS = {
+    fire: [255, 118, 66], water: [77, 166, 255], earth: [204, 166, 102], air: [120, 224, 255],
+    mind: [195, 138, 255], space: [95, 214, 200], lightning: [255, 220, 96], paradox: [215, 128, 255], steam: [176, 220, 232]
+  };
+
+  function updateMbtiLab() {
+    const ei = parseFloat(slEI.value), sn = parseFloat(slSN.value), tf = parseFloat(slTF.value), jp = parseFloat(slJP.value);
+    document.getElementById("val-ei").textContent = (ei >= 0 ? "+" : "") + ei.toFixed(2);
+    document.getElementById("val-sn").textContent = (sn >= 0 ? "+" : "") + sn.toFixed(2);
+    document.getElementById("val-tf").textContent = (tf >= 0 ? "+" : "") + tf.toFixed(2);
+    document.getElementById("val-jp").textContent = (jp >= 0 ? "+" : "") + jp.toFixed(2);
+
+    const mbti = (ei >= 0 ? "E" : "I") + (sn >= 0 ? "S" : "N") + (tf >= 0 ? "T" : "F") + (jp >= 0 ? "J" : "P");
+    const vx = ei*Math.cos(ANGLES.space*DEG) + sn*Math.cos(ANGLES.earth*DEG) + tf*Math.cos(ANGLES.fire*DEG);
+    const vy = ei*Math.sin(ANGLES.space*DEG) + sn*Math.sin(ANGLES.earth*DEG) + tf*Math.sin(ANGLES.fire*DEG);
+    const rawMag = Math.hypot(vx, vy);
+    const lParty = DYNAMIC_CAP * Math.tanh(rawMag * 0.85);
+    const negWeight = 0.5 * (1 - jp);
+    const baseAng = rawMag > 1e-4 ? fposmod(Math.atan2(vy, vx)*RAD, 360) : 0;
+    const partyAng = fposmod(baseAng + NEG_TURN * negWeight, 360);
+    const mParty = boost(lParty, partyAng * DEG);
+
+    let domPlat = PLATONIC.sn;
+    if (Math.abs(ei) >= Math.abs(sn) && Math.abs(ei) >= Math.abs(tf)) domPlat = PLATONIC.ei;
+    else if (Math.abs(tf) >= Math.abs(sn) && Math.abs(tf) >= Math.abs(ei)) domPlat = PLATONIC.tf;
+
+    const elKey = hzEl.value;
+    const realm = hzRealm.value;
+    let mapAng = MAP_ANGLES[elKey] ?? 0;
+    if (realm === "negation") mapAng = fposmod(mapAng + NEG_TURN, 360);
+    const mMap = boost(1.0, mapAng * DEG);
+
+    const mTot = matMul(mMap, mParty);
+    const { L, theta, phi } = polarDecomp(mTot);
+    const r = clamp(0.35 + 0.77 * ((L - 0.25) / 1.50), 0.25, 1.18);
+    const lamRad = (theta + 2 * phi) * DEG;
+    const lamRe = r * Math.cos(lamRad), lamIm = r * Math.sin(lamRad);
+    const cRe = 0.5 * lamRe - 0.25 * (lamRe*lamRe - lamIm*lamIm);
+    const cIm = 0.5 * lamIm - 0.25 * (2 * lamRe * lamIm);
+
+    let state = "balanced", label = "Balanced";
+    if (L >= 1.18) { state = "resonant"; label = "Resonant"; }
+    else if (L <= 0.82) { state = "suppressed"; label = "Suppressed"; }
+    else if (Math.abs(phi) >= 5.5 || r > 1.02) { state = "sheared"; label = "Sheared"; }
+
+    const harmMult = clamp(0.75 + 0.50 * clamp((L - 0.30) / 1.40, 0, 1), 0.75, 1.25);
+    let period = 1;
+    if (Math.abs(phi) >= 8.0 || r > 1.02) period = Math.abs(phi) >= 12.0 ? 3 : 2;
+    const frac = clamp(0.18 + 0.30 * ((L - 0.35) / 1.35), 0.18, 0.48);
+    const span = 1.25 + 0.20 * domPlat;
+
+    document.getElementById("m-mbti").textContent = mbti;
+    document.getElementById("m-state").innerHTML = `<span class="badge ${state}">${label}</span>`;
+    document.getElementById("m-lphi").textContent = `${L.toFixed(2)} / ${phi >= 0 ? "+" : ""}${phi.toFixed(1)}°`;
+    document.getElementById("m-harm").textContent = `${harmMult.toFixed(2)}× · every ${period}t`;
+    document.getElementById("m-cval").textContent =
+      `M_party(L=${lParty.toFixed(2)}, θ=${partyAng.toFixed(0)}°) → λ=${r.toFixed(2)}·e^(i·${(theta+2*phi).toFixed(0)}°) → c = ${cRe.toFixed(3)} ${cIm >= 0 ? "+" : "−"} ${Math.abs(cIm).toFixed(3)}i`;
+    document.getElementById("mbti-explain").innerHTML = customNote;
+
+    // 1. Render continuous Julia set K_c + lemniscate glow
+    const W = cvJulia.width, H = cvJulia.height;
+    const img = ctxJ.createImageData(W, H);
+    const col = HZ_COLORS[elKey] || [226, 181, 90];
+    for (let py = 0; py < H; py++) {
+      const zy = -span + 2 * span * (py / (H - 1));
+      for (let px = 0; px < W; px++) {
+        const zx = -span + 2 * span * (px / (W - 1));
+        const pot = juliaPotential(zx, zy, cRe, cIm);
+        const idx = (py * W + px) * 4;
+        if (pot >= JULIA_ITER) {
+          img.data[idx] = Math.min(255, col[0] + 35);
+          img.data[idx+1] = Math.min(255, col[1] + 35);
+          img.data[idx+2] = Math.min(255, col[2] + 35);
+          img.data[idx+3] = 255;
+        } else {
+          const t = Math.pow(pot / JULIA_ITER, 0.72);
+          const ring = 0.5 + 0.5 * Math.cos(pot * 1.45);
+          img.data[idx]   = Math.round(10 + t * col[0] * (0.65 + 0.35 * ring));
+          img.data[idx+1] = Math.round(14 + t * col[1] * (0.65 + 0.35 * ring));
+          img.data[idx+2] = Math.round(30 + t * col[2] * (0.65 + 0.35 * ring));
+          img.data[idx+3] = 255;
+        }
+      }
+    }
+    ctxJ.putImageData(img, 0, 0);
+
+    // 2. Render exact 10x10 dungeon floor footprint (84 walkable interior tiles, walls on border)
+    const N = 10, pad = 12, cell = (W - pad*2) / N;
+    const scored = [];
+    for (let y = 1; y < N - 1; y++) {
+      for (let x = 1; x < N - 1; x++) {
+        if ((x === 1 && y === 8) || (x === 8 && y === 1)) continue; // start & exit protected
+        const zx = -span + 2 * span * ((x - 1) / (N - 3));
+        const zy = -span + 2 * span * ((y - 1) / (N - 3));
+        const pot = juliaPotential(zx, zy, cRe, cIm) - (y * 64 + x) * 0.00001;
+        scored.push({ x, y, pot });
+      }
+    }
+    scored.sort((a, b) => b.pot - a.pot);
+    const want = clamp(Math.round(scored.length * frac), 4, scored.length);
+    const activeSet = new Set(scored.slice(0, want).map(o => `${o.x},${o.y}`));
+    document.getElementById("board-cap").textContent =
+      `Live Dungeon Footprint: ${want}/${scored.length} tiles (${Math.round(frac*100)}%) · Pulse every ${period} turn${period > 1 ? "s" : ""}`;
+
+    ctxB.fillStyle = "#080c1b";
+    ctxB.fillRect(0, 0, W, H);
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        const rx = pad + x * cell, ry = pad + y * cell;
+        const border = x === 0 || y === 0 || x === N - 1 || y === N - 1;
+        const isStart = x === 1 && y === 8;
+        const isExit = x === 8 && y === 1;
+        const isHz = activeSet.has(`${x},${y}`);
+        if (border) {
+          ctxB.fillStyle = "#141b35";
+        } else if (isHz) {
+          ctxB.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${realm === "negation" ? 0.85 : 0.72})`;
+        } else {
+          ctxB.fillStyle = "#192242";
+        }
+        ctxB.fillRect(rx + 1, ry + 1, cell - 2, cell - 2);
+        if (isStart) {
+          ctxB.strokeStyle = "#5fd6c8"; ctxB.lineWidth = 2;
+          ctxB.strokeRect(rx + 3, ry + 3, cell - 6, cell - 6);
+          ctxB.fillStyle = "#5fd6c8"; ctxB.font = "bold 10px monospace"; ctxB.textAlign = "center";
+          ctxB.fillText("IN", rx + cell/2, ry + cell/2 + 3.5);
+        } else if (isExit) {
+          ctxB.strokeStyle = "#e2b55a"; ctxB.lineWidth = 2;
+          ctxB.strokeRect(rx + 3, ry + 3, cell - 6, cell - 6);
+          ctxB.fillStyle = "#e2b55a"; ctxB.font = "bold 10px monospace"; ctxB.textAlign = "center";
+          ctxB.fillText("EX", rx + cell/2, ry + cell/2 + 3.5);
+        }
+      }
+    }
+  }
+
+  [slEI, slSN, slTF, slJP, hzEl, hzRealm].forEach(el => el.addEventListener("input", () => {
+    customNote = "Custom MBTI perturbation active &mdash; drag any axis or switch the dungeon's anchor element/realm to watch the Wigner rotation &phi;, complex parameter c, and Julia-set hazard footprint respond immediately.";
+    document.querySelectorAll("#mbti-presets .pill").forEach(b => b.classList.remove("active"));
+    updateMbtiLab();
+  }));
+
+  document.querySelectorAll("#mbti-presets .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#mbti-presets .pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const p = PRESETS[btn.dataset.preset];
+      hzEl.value = p.hz; hzRealm.value = p.realm;
+      slEI.value = p.ei; slSN.value = p.sn; slTF.value = p.tf; slJP.value = p.jp;
+      customNote = p.note;
+      updateMbtiLab();
+    });
+  });
+
+  // =========================================================================
+  // LAB 2: GRIMOIRE ELEMENTAL WHEEL, 15 BLENDS, NEGATIONS & 12 SHAPES
+  // =========================================================================
+  const BLENDS = [
+    ["ember", "gale",  "Light",     "Blinded (accuracy cut)",                  "Eclipse (Blinded + strips boons)"],
+    ["ember", "tide",  "Steam",     "Scalded (3-turn Scorch + accuracy down)", "Boil (heavy 3-turn Scorch + accuracy down)"],
+    ["ember", "stone", "Magma",     "Molten (3-turn Scorch + defense down)",   "Stone-frozen (Delayed + Brittle)"],
+    ["ember", "mind",  "Fervour",   "Reckless (defense down)",                 "Cold Eye (Cowed + Slowed)"],
+    ["ember", "space", "Ash",       "Ashen (healing dampened)",                "Entombed (Hollowed + Slowed)"],
+    ["gale",  "stone", "Lightning", "Shocked (3-turn Shock + 30% Stun)",       "Grounded (+15 Strain + Hollowed)"],
+    ["gale",  "tide",  "Frost",     "Frozen (Slowed + Brittle)",               "Flashpoint (3-turn Scorch + defense down)"],
+    ["gale",  "mind",  "Whisper",   "Confused (scrambles target)",             "Deafened (Hollowed + shears Choir Bridges)"],
+    ["gale",  "space", "Vacuum",    "Breathless (Hollowed + Slowed)",          "Miasma (3-turn Rot + Sickened)"],
+    ["stone", "tide",  "Dendro",    "Rooted (Slowed + defense down)",          "Blight (3-turn Rot + strips Wards)"],
+    ["mind",  "tide",  "Reverie",   "Drowsy (35% sleep/stun)",                 "Drought (+15 Strain + strips Wards)"],
+    ["space", "tide",  "Depth",     "Drawn down (+15 enemy Strain)",           "Burning Whirl (3-turn Scorch &minus;15 Evasion)"],
+    ["mind",  "stone", "Dread",     "Cowed (attack power reduced)",            "Goaded (Provoked + defense down)"],
+    ["space", "stone", "Gravity",   "Pulled down (pulls row + Slowed)",        "Unmoored (Lifted + 40% Stun &minus;10 Evasion)"],
+    ["mind",  "space", "Paradox",   "Unravelled (strips enemy boons)",         "Chained (50% Stun lock)"]
+  ];
+  const PRIMARY_RIDERS = {
+    fire:  { cre: "Burning (3-turn Scorch) / Ally: Kindled (+ATK)",          neg: "Smothered (Cowed) / Ally: Unburnt (clears Burn)" },
+    water: { cre: "Doused (wets target) / Ally: Doused + cools Strain",      neg: "Parched (+10 enemy Strain) / Ally: Cooled" },
+    earth: { cre: "Weighed down (Slowed) / Ally: Steady (+15% Braced)",      neg: "Crumbled (DEF down) / Ally: Unweighted (clears Slow)" },
+    air:   { cre: "Lifted (&minus;10 Evasion) / Ally: Quickened (Haste)",    neg: "Stifled (Hollowed) / Ally: Clear-eyed (clears Blind)" },
+    mind:  { cre: "Dazed (ACC down) / Ally: Focused (+ACC)",                 neg: "Blanked (Confused) / Ally: Clear-minded (clears Daze)" },
+    space: { cre: "Hollowed (silences weave) / Ally: Stilled (+15 Ward)",    neg: "Overfull (+20 enemy Strain) / Ally: Unhollowed" }
+  };
+  const SHAPES = [
+    { id: "note",         n: "Note",         strain: [12, 20, 28], scope: ["1 foe", "2 hits", "3 hits"], desc: "A direct sung note that strikes cleanly. Mastered: +15% Crit." },
+    { id: "staccato",     n: "Staccato",     strain: [18, 28, 38], scope: ["front→back line", "2 lines", "3 lines"], desc: "Clipped, resistance-piercing strike that punches through a front unit to hit the back row behind it." },
+    { id: "swell",        n: "Swell",        strain: [20, 28, 34], scope: ["row", "row (0.9×)", "all foes"], desc: "A rising harmonic wave sweeping an entire row or the whole enemy formation at Deep voice." },
+    { id: "net",          n: "Net",          strain: [22, 34, 46], scope: ["1 foe stun", "2 foes", "3 foes"], desc: "A binding net of song that locks targets out of their next action." },
+    { id: "rest",         n: "Rest",         strain: [18, 28, 38], scope: ["1 caster", "row", "all"], desc: "Music's silence sung at a foe: breaks harmony, silences casters, and deals triple damage to singers." },
+    { id: "echo",         n: "Echo",         strain: [16, 26, 36], scope: ["delayed strike", "2 echoes", "3 echoes"], desc: "Strikes once, then echoes back at half power with its elemental rider when the target next acts." },
+    { id: "counterpoint", n: "Counterpoint", strain: [18, 28, 40], scope: ["single song", "any song", "even a Bridge"], desc: "A counter-melody held ready to intercept and cancel the next enemy song or company bridge." },
+    { id: "drone",        n: "Drone",        strain: [14, 22, 32], scope: ["1 ally ward", "row ward", "company ward"], desc: "A steady held tone that wards allies and applies the element's defensive boon." },
+    { id: "lullaby",      n: "Lullaby",      strain: [16, 26, 36], scope: ["1 ally heal", "row heal", "company heal"], desc: "A restorative song that mends HP and channels the element's allied blessing." },
+    { id: "reveille",     n: "Reveille",     strain: [36, 44, 52], scope: ["revive fallen", "revive+ward", "revive+haste"], desc: "Once-per-battle call that raises fallen companions at heavy Strain &amp; Essence Burn. Learned via Lullaby mastery." },
+    { id: "anthem",       n: "Anthem",       strain: [22, 32, 42], scope: ["company boon", "extended", "empowered"], desc: "The company's rallying song: spreads the element's allied boon to every listening voice. Learned via Drone mastery." },
+    { id: "dirge",        n: "Dirge",        strain: [22, 32, 42], scope: ["2× duration", "row dirge", "all foes"], desc: "A slow, heavy lament dealing no direct hit but laying elemental weight surely for twice the duration." }
+  ];
+
+  // Populate tables & dropdown
+  const blendTbody = document.getElementById("blend-table-body");
+  const THREAD_TO_EL = { ember: "fire", gale: "air", stone: "earth", tide: "water", mind: "mind", space: "space" };
+  BLENDS.forEach(([t1, t2, name, cre, neg]) => {
+    const e1 = EL_META[THREAD_TO_EL[t1]].name, e2 = EL_META[THREAD_TO_EL[t2]].name;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><strong style="color:var(--brass-bright);">${name}</strong></td><td>${e1} + ${e2}</td><td class="tag-cre">${cre}</td><td class="tag-neg">${neg}</td>`;
+    tr.style.cursor = "pointer";
+    tr.title = `Click to load ${name} into the Grimoire Composer`;
+    tr.addEventListener("click", () => {
+      selEls = [THREAD_TO_EL[t1], THREAD_TO_EL[t2]];
+      updateGrimoire();
+      document.getElementById("grimoire-lab").scrollIntoView({ behavior: "smooth" });
+    });
+    blendTbody.appendChild(tr);
+  });
+
+  const shapeSel = document.getElementById("gr-shape");
+  const shapesGrid = document.getElementById("shapes-grid");
+  SHAPES.forEach(s => {
+    const opt = document.createElement("option");
+    opt.value = s.id; opt.textContent = s.n;
+    if (s.id === "swell") opt.selected = true;
+    shapeSel.appendChild(opt);
+    const d = document.createElement("div");
+    d.className = "card";
+    d.innerHTML = `<h4>${s.n}</h4><p style="font-size:0.86rem; color:var(--ink-dim); margin:0;">${s.desc}</p>`;
+    shapesGrid.appendChild(d);
+  });
+
+  let selEls = ["air", "earth"]; // starts on Lightning!
+  let selRealm = "creation";
+
+  function findBlend(e1, e2) {
+    const t1 = EL_META[e1].thread, t2 = EL_META[e2].thread;
+    return BLENDS.find(([a, b]) => (a === t1 && b === t2) || (a === t2 && b === t1));
+  }
+
+  function renderWheelSvg() {
+    const svg = document.getElementById("grim-wheel");
+    const cx = 190, cy = 190, R = 128;
+    let out = `
+      <defs>
+        <radialGradient id="wg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#1f2954"/>
+          <stop offset="100%" stop-color="#0b0f21"/>
+        </radialGradient>
+      </defs>
+      <circle cx="${cx}" cy="${cy}" r="168" fill="url(#wg)" stroke="#9b7a38" stroke-width="2.5"/>
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(226,181,90,0.35)" stroke-width="1.5" stroke-dasharray="5 5"/>
+    `;
+    // Opposite axes
+    [["fire","water"], ["air","earth"], ["mind","space"]].forEach(([a, b]) => {
+      const a1 = -ANGLES[a]*DEG, a2 = -ANGLES[b]*DEG;
+      out += `<line x1="${cx+R*Math.cos(a1)}" y1="${cy+R*Math.sin(a1)}" x2="${cx+R*Math.cos(a2)}" y2="${cy+R*Math.sin(a2)}" stroke="rgba(180,185,206,0.16)" stroke-width="1.2"/>`;
+    });
+    // Selected blend chord line (drawn behind the central TIME hub)
+    if (selEls.length === 2 && selEls[0] !== selEls[1]) {
+      const a1 = -ANGLES[selEls[0]]*DEG, a2 = -ANGLES[selEls[1]]*DEG;
+      const x1 = cx+R*Math.cos(a1), y1 = cy+R*Math.sin(a1);
+      const x2 = cx+R*Math.cos(a2), y2 = cy+R*Math.sin(a2);
+      out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${selRealm === "negation" ? "#e06c75" : "#5fd6c8"}" stroke-width="3.5"/>`;
+    }
+    out += `
+      <circle cx="${cx}" cy="${cy}" r="42" fill="#131932" stroke="#e2b55a" stroke-width="2"/>
+      <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#e2b55a" font-family="Alagard, serif" font-size="16">TIME</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#9aa3c2" font-family="monospace" font-size="10">Hub · Sound Ring</text>
+    `;
+    ORDER_6.forEach(k => {
+      const ang = -ANGLES[k] * DEG;
+      const x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
+      const is1 = selEls[0] === k, is2 = selEls[1] === k;
+      const stroke = is1 ? "#f5d482" : is2 ? "#5fd6c8" : EL_META[k].color;
+      const sw = (is1 || is2) ? 4 : 2;
+      out += `
+        <g class="wheel-node" data-el="${k}">
+          <circle cx="${x}" cy="${y}" r="31" fill="#131932" stroke="${stroke}" stroke-width="${sw}"/>
+          <text x="${x}" y="${y + 2}" text-anchor="middle" fill="${EL_META[k].color}" font-family="Alagard, serif" font-size="16">${EL_META[k].name}</text>
+          <text x="${x}" y="${y + 17}" text-anchor="middle" fill="#9aa3c2" font-family="monospace" font-size="10">${ANGLES[k]}°${is1 && is2 ? " ×2" : is1 ? " #1" : is2 ? " #2" : ""}</text>
+        </g>`;
+    });
+    svg.innerHTML = out;
+    svg.querySelectorAll(".wheel-node").forEach(g => {
+      g.addEventListener("click", () => {
+        const k = g.dataset.el;
+        if (selEls.length === 1) {
+          selEls = [selEls[0], k];
+        } else {
+          selEls = [k];
+        }
+        updateGrimoire();
+      });
+    });
+  }
+
+  function updateGrimoire() {
+    renderWheelSvg();
+    const shape = SHAPES.find(s => s.id === shapeSel.value) || SHAPES[0];
+    const vIdx = { quiet: 0, full: 1, deep: 2 }[document.getElementById("gr-voice").value];
+    const vName = ["Quiet", "Full", "Deep"][vIdx];
+    const force = document.getElementById("gr-force").value;
+
+    let elLabel = "", creText = "", negText = "", strainMult = 1.0;
+    if (selEls.length === 1) {
+      elLabel = EL_META[selEls[0]].name;
+      creText = PRIMARY_RIDERS[selEls[0]].cre;
+      negText = PRIMARY_RIDERS[selEls[0]].neg;
+      strainMult = 1.0;
+    } else if (selEls[0] === selEls[1]) {
+      elLabel = `Double ${EL_META[selEls[0]].name}`;
+      creText = `${PRIMARY_RIDERS[selEls[0]].cre} (1.3× doubled resonance)`;
+      negText = `${PRIMARY_RIDERS[selEls[0]].neg} (1.3× doubled inversion)`;
+      strainMult = 1.4;
+    } else {
+      const b = findBlend(selEls[0], selEls[1]);
+      elLabel = `${b[2]} (${EL_META[selEls[0]].name} + ${EL_META[selEls[1]].name})`;
+      creText = b[3];
+      negText = b[4];
+      strainMult = 1.25;
+    }
+
+    const prefix = selRealm === "negation" ? "Negation " : (force === "vita" ? "Living " : force === "time" ? "Held " : "");
+    const strain = Math.round(shape.strain[vIdx] * strainMult);
+    document.getElementById("gr-title").textContent = `${vName} ${prefix}${elLabel} ${shape.n}`;
+    document.getElementById("gr-strain").textContent = `Strain: ${strain} · Scope: ${shape.scope[vIdx]}`;
+    document.getElementById("gr-desc").innerHTML = shape.desc;
+    document.getElementById("gr-cre-rider").innerHTML = creText;
+    document.getElementById("gr-neg-rider").innerHTML = negText;
+
+    let fNote = "";
+    if (force === "time") {
+      fNote = selRealm === "negation"
+        ? "Time (Negation): collapses all remaining symplectic area into a single concentrated burst + Unwound (strips wards)."
+        : "Time (Creation): doubles lasting duration at half per-tick intensity (symplectic area conserved) + Delayed/Hastened.";
+    } else if (force === "vita") {
+      fNote = selRealm === "negation"
+        ? "Vita (Negation): draws 1.25× exponential spell power at an Essence Burn cost + Decay (halves enemy healing)."
+        : "Vita (Creation): amplifies lasting elemental harm & stun by 1.5× (Wake) and grants Blooming regeneration to allies.";
+    } else {
+      fNote = `Ordered SL(2, ℝ) composition active: try clicking "Swap Order (A↔B)" on a two-element blend to watch the non-commutative matchup shift!`;
+    }
+    document.getElementById("gr-force-note").textContent = fNote;
+
+    // Render live SL(2, R) matchup multipliers against all 6 elements
+    const matchesDiv = document.getElementById("gr-matches");
+    matchesDiv.innerHTML = "";
+    ORDER_6.forEach(t => {
+      const mult = elementMult(selEls, selRealm, [t], "creation");
+      const pct = clamp((mult / 2.0) * 100, 8, 100);
+      const barCol = mult >= 1.15 ? "#e2b55a" : mult <= 0.85 ? "#6a79a8" : "#5fd6c8";
+      const tag = mult >= 1.15 ? "Strong" : mult <= 0.85 ? "Resisted" : "Neutral";
+      const row = document.createElement("div");
+      row.className = "mbar";
+      row.innerHTML = `
+        <div class="mbar-top">
+          <span>vs. <strong style="color:${EL_META[t].color};">${EL_META[t].name}</strong></span>
+          <span style="font-family:var(--mono); color:${barCol};">${mult.toFixed(2)}× (${tag})</span>
+        </div>
+        <div class="mbar-track"><div class="mbar-fill" style="width:${pct}%; background:${barCol};"></div></div>`;
+      matchesDiv.appendChild(row);
+    });
+  }
+
+  document.getElementById("btn-cre").addEventListener("click", () => {
+    selRealm = "creation";
+    document.getElementById("btn-cre").classList.add("active");
+    document.getElementById("btn-neg").classList.remove("neg-active");
+    updateGrimoire();
+  });
+  document.getElementById("btn-neg").addEventListener("click", () => {
+    selRealm = "negation";
+    document.getElementById("btn-neg").classList.add("neg-active");
+    document.getElementById("btn-cre").classList.remove("active");
+    updateGrimoire();
+  });
+  document.getElementById("btn-swap").addEventListener("click", () => {
+    if (selEls.length === 2) { selEls = [selEls[1], selEls[0]]; updateGrimoire(); }
+  });
+  ["gr-shape", "gr-voice", "gr-force"].forEach(id => document.getElementById(id).addEventListener("change", updateGrimoire));
+
+  // Initial render
+  updateMbtiLab();
+  updateGrimoire();
+})();
+</script>
+</body>
+</html>
