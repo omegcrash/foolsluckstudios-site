@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fool's Luck Studios — Math-Driven Worlds &amp; Multi-Modal Strategy RPGs</title>
-<meta name="description" content="Fool's Luck Studios is the independent studio of George Foley behind the Dual Worlds saga and Dual Realms: structured Lie-algebraic magic physics, MBTI lemniscate fractal dungeon hazards, and multi-modal strategy RPG design.">
-<meta property="og:title" content="Fool's Luck Studios — Structured Physics Magic &amp; Multi-Modal Strategy RPGs">
-<meta property="og:description" content="Explore the SL(2, R) &amp; Lie-algebraic magic engine, live MBTI lemniscate Julia-set dungeon hazard lab, Grimoire elemental wheels, and the Dual Worlds lore bible.">
+<title>Fool's Luck Studios — Stellascape &amp; The Dual Worlds Saga</title>
+<meta name="description" content="Fool's Luck Studios is the independent studio of George Foley behind Stellascape (a zero-install 3D browser planetarium, classroom/museum fleet platform &amp; living creator observatory) and the Dual Worlds / Dual Realms tactical JRPG saga.">
+<meta property="og:title" content="Fool's Luck Studios — Stellascape &amp; Math-Driven Interactive Worlds">
+<meta property="og:description" content="Explore Stellascape (real NASA/JPL/Gaia 3D Observatory, 50-seat COPPA-safe museum fleets, Stardust Trail creator studio &amp; Partner Portals) and Dual Realms (SL(2, R) magic &amp; MBTI Julia labs).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.foolsluckstudios.com/">
-<meta property="og:image" content="https://www.thefoolsluck.com/img/hero.jpg">
+<meta property="og:image" content="https://www.foolsluckstudios.com/img/stellascape_hero.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
 @font-face {
@@ -53,13 +53,14 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font: 17px/1.62 "Atkinson", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--teal); text-decoration: none; }
@@ -123,13 +124,14 @@ h3 { font-size: 1.45rem; color: var(--brass-bright); }
   position: relative; overflow: hidden;
   padding: 5.5rem 0 4.5rem;
   background:
-    radial-gradient(ellipse at 72% 28%, rgba(95, 214, 200, 0.14), transparent 55%),
-    radial-gradient(ellipse at 25% 75%, rgba(226, 181, 90, 0.14), transparent 55%),
+    radial-gradient(ellipse at 72% 28%, rgba(95, 214, 200, 0.16), transparent 55%),
+    radial-gradient(ellipse at 25% 75%, rgba(226, 181, 90, 0.16), transparent 55%),
     linear-gradient(180deg, rgba(7, 10, 23, 0.72), rgba(11, 15, 33, 0.96)),
-    url("https://www.thefoolsluck.com/img/hero.jpg") center/cover no-repeat;
+    url("img/stellascape_orrery.webp") center/cover no-repeat;
   border-bottom: 2px solid var(--brass-dim);
 }
 .hero-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 2.2rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
 .hero h1 { font-size: clamp(2.8rem, 6.2vw, 4.8rem); color: var(--brass); text-shadow: 0 4px 24px rgba(0,0,0,0.7); }
 .hero-sub { font-size: 1.22rem; color: var(--ink); max-width: 58ch; margin: 0.5rem 0 1.5rem; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin: 1.4rem 0 1.8rem; }
@@ -262,6 +264,80 @@ tr:last-child td { border-bottom: 0; }
 .media-body h3 { margin-bottom: 0.35rem; font-size: 1.3rem; }
 .media-body p { margin: 0; color: var(--ink-dim); font-size: 0.95rem; }
 
+/* Featured 4K Documentary Embed */
+.video-stage {
+  margin-top: 1.6rem;
+  background: linear-gradient(165deg, rgba(16, 22, 46, 0.94), rgba(9, 13, 28, 0.96));
+  border: 2px solid var(--brass-dim);
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.58);
+}
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--brass-dim);
+  background: #040712;
+  margin-top: 0.9rem;
+}
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: #040712;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.video-facade img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.76);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.video-facade:hover img {
+  transform: scale(1.02);
+  filter: brightness(0.90);
+}
+.video-play-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  background: rgba(11, 15, 33, 0.88);
+  border: 2px solid var(--brass);
+  color: var(--brass-bright);
+  font-family: "Alagard", Georgia, serif;
+  font-size: 1.25rem;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+}
+.video-facade:hover .video-play-btn {
+  background: var(--brass);
+  color: #161005;
+}
+
 /* Press & Footer */
 .cta-banner {
   background:
@@ -281,6 +357,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 }
 @media (max-width: 600px) {
   .canvas-pair, .match-bars { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -290,12 +367,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="nav-inner">
     <a class="brand" href="#top"><span class="brand-dot"></span>Fool's Luck Studios</a>
     <div class="nav-links">
-      <a href="#engine">Physics Engine</a>
-      <a href="#mbti-lab">MBTI &times; Julia Lab</a>
-      <a href="#grimoire-lab">Grimoire Wheels</a>
-      <a href="#multimodal">Multi-Modal Play</a>
-      <a href="#lore">Lore &amp; Maps</a>
-      <a class="nav-cta" href="https://www.thefoolsluck.com/#demo">Play Free Demo</a>
+      <a href="#stellascape">Stellascape</a>
+      <a href="#institutions">Museums &amp; Families</a>
+      <a href="#portals">Partner Portals</a>
+      <a href="#engine">Dual Realms &amp; IPT</a>
+      <a href="#mbti-lab">Live Math Labs</a>
+      <a class="nav-cta" href="https://www.stellascape.online/">Launch Stellascape &rarr;</a>
     </div>
   </div>
 </nav>
@@ -304,42 +381,45 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow">Independent Strategy RPG Studio &middot; Founded by George Foley</span>
+        <span class="eyebrow">Hospitality-First Spatial Astronomy &amp; Interactive Worlds &middot; Founded by George Foley</span>
         <h1>Fool's Luck Studios</h1>
         <p class="hero-sub">
-          We build tactics and strategy RPGs driven by <strong>real mathematical physics</strong> — where
-          Lie-algebraic sung magic, MBTI lemniscate fractal hazards, and interwoven multi-modal play loops
-          carry consistently from game to game across the <em>Dual Worlds</em> saga.
+          We build <strong>calm digital third places under real stars</strong> &mdash; led by our flagship platform
+          <strong>Stellascape</strong> (a zero-install 3D browser planetarium, classroom &amp; museum fleet engine, and
+          living creator observatory) alongside our math-driven tactical RPG saga, <em>Dual Realms</em>.
         </p>
         <div class="btn-row">
-          <a class="btn" href="https://www.thefoolsluck.com/#demo">Play Dual Realms Free in Browser</a>
-          <a class="btn ghost" href="#mbti-lab">Try the Live Math Labs &darr;</a>
+          <a class="btn" href="https://www.stellascape.online/">Launch Stellascape Free</a>
+          <a class="btn ghost" href="#institutions">For Planetariums &amp; Schools</a>
+          <a class="btn ghost" href="https://www.thefoolsluck.com/#demo">Play Dual Realms Demo</a>
         </div>
       </div>
       <div class="hero-card">
-        <img src="https://www.thefoolsluck.com/img/v2/hero_liftoff.gif" alt="The Fool's Luck airship lifting off into the clouds">
+        <img src="img/stellascape_hero.jpg" alt="Stellascape 3-Seat Ship of the Imagination facing the Solar System and 8K Gaia Milky Way">
         <div style="font-size:0.92rem; color:var(--ink-dim);">
-          <strong style="color:var(--brass-bright);">Flagship Title:</strong> <em>Dual Realms: Book One &mdash; The Journey of the Fool's Luck</em> (Beta 0.3.0). Play Chapter 1, the bullet-hell First Flight, and Map 1 free right in your browser &mdash; or download the full-fidelity Desktop Demo.
+          <strong style="color:var(--brass-bright);">Flagship Platform:</strong> <em>Stellascape</em> &mdash;
+          134 curated cosmic systems, 4,868 NASA Exoplanet Archive hosts, 8K Gaia DR2 Milky Way &amp; Hubble Ultra Deep Field domes,
+          and COPPA-safe family &amp; classroom fleets running live in any browser at <a href="https://www.stellascape.online/">stellascape.online</a>.
         </div>
       </div>
     </div>
 
     <div class="stat-strip">
       <div class="stat-box">
-        <strong>SL(2, &#8477;) &amp; G<sub>2</sub> / F<sub>4</sub></strong>
-        <span>Structured Lie-algebraic magic physics carried across every game</span>
+        <strong>Stellascape (Flagship)</strong>
+        <span>Real JPL VSOP87 / Gaia DR2 / NASA Exoplanet 3D Observatory in any browser</span>
       </div>
       <div class="stat-box">
-        <strong>MBTI &times; Julia K<sub>c</sub></strong>
-        <span>4-axis lemniscate party operators reshaping live dungeon hazards</span>
+        <strong>Planet &amp; Moons Governance</strong>
+        <span>50-seat COPPA-safe museum fleets, parent-scheduled child access &amp; zero ads</span>
       </div>
       <div class="stat-box">
-        <strong>5 Interwoven Modes</strong>
-        <span>Tactics, bullet-hell flight, overworld, card cities &amp; ship raids</span>
+        <strong>11-Badge Partner Portals</strong>
+        <span>Living 3D Observatories, Stardust Trail tours &amp; archival Birth Sky PDFs</span>
       </div>
       <div class="stat-box">
-        <strong>Dual Worlds Saga</strong>
-        <span>80+ named characters &middot; 42 chimeras &middot; 9 Skywhales &middot; 42 dungeons</span>
+        <strong>Dual Realms (Sister Saga)</strong>
+        <span>SL(2, &#8477;) sung magic, MBTI &times; Julia labs &amp; playable 7-channel Godot JRPG</span>
       </div>
     </div>
   </div>
@@ -347,17 +427,224 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <main>
 
-  <!-- 1. STRUCTURED MATHEMATICAL PHYSICS -->
-  <section id="engine">
+  <!-- 01. FLAGSHIP PLATFORM: STELLASCAPE -->
+  <section id="stellascape">
     <div class="wrap">
-      <span class="eyebrow">01 &middot; Core Studio Architecture</span>
-      <h2>Math as the Driver of Magic &amp; World Physics</h2>
+      <span class="eyebrow">01 &middot; Flagship Offering &middot; www.stellascape.online</span>
+      <h2>Stellascape: The Living Celestial Third Place</h2>
       <p class="lead">
-        Most RPGs wire elemental matchups and spell scaling with arbitrary spreadsheets that reset every sequel.
-        At Fool's Luck Studios, our magic engine (<strong>Information Precipitation Theory / IPT</strong>) models
+        Born as the cosmic foundation for the <em>Dual Worlds</em> universe and shaped by <strong>Forbes Five-Star guest hospitality</strong>,
+        Stellascape brings real NASA, ESA, and JPL astronomy into a serene, zero-install 3D Observatory designed for
+        <strong>scientists, planetariums, educators, storytellers, composers, symbolic sky readers, and families</strong> alike.
+      </p>
+
+      <div class="grid-3" style="margin-bottom:1.6rem;">
+        <div class="card brass">
+          <h3>Real Observatory Astronomy</h3>
+          <p style="font-size:0.93rem; color:var(--ink-dim); margin:0;">
+            Powered by <strong>JPL VSOP87 / NOVAS</strong> ephemerides, <strong>8K Gaia DR2 Milky Way</strong> and
+            <strong>Hubble Ultra Deep Field</strong> 360&deg; sky domes, <strong>4,868 NASA Exoplanet Archive</strong> hosts,
+            SGP4 satellite tracking, and any historical or birthday night sky from 150+ world cities.
+          </p>
+        </div>
+        <div class="card brass">
+          <h3>The 3-Seat Ship &amp; Stardust Trail</h3>
+          <p style="font-size:0.93rem; color:var(--ink-dim); margin:0;">
+            Ride your own unique 1-of-1 forged 3D <strong>Familiar</strong> (Center) alongside a visiting
+            <strong>Educator, Narrator, or Friend</strong> (Left) and a resident <strong>Domain Docent</strong> (Right).
+            Build Carl Sagan-grade guided tours in 5 minutes with prebaked anti-vertigo flights and DMCA-free music.
+          </p>
+        </div>
+        <div class="card brass">
+          <h3>3D Birth Orrery &amp; Keepsake Press</h3>
+          <p style="font-size:0.93rem; color:var(--ink-dim); margin:0;">
+            Inside the private Inner Sanctum, generate a real JPL-exact <strong>3D Geocentric Nested-Platonic Birth Orrery</strong>,
+            bloom it overhead as your personal <strong>Sanctum Night-Sky Canopy</strong>, and export museum-grade
+            <strong>Archival Parchment or Obsidian Night US-Letter PDFs</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="media-card">
+          <img src="img/stellascape_sgra.webp" alt="Sagittarius A* supermassive black hole gravity funnel with S-stars in Stellascape" loading="lazy">
+          <div class="media-body">
+            <h3>Relativistic Black Holes, Nebulae &amp; M&sup2; Harmonics</h3>
+            <p>Explore raymarched black holes (Sgr A*, M87*, Cygnus X-1), volumetric nebulae, and harmonic M&sup2; geometry rendered live in WebGL2 with zero downloads.</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="img/stellascape_orrery.webp" alt="Complete 34-world Outer Solar System and Kuiper Belt Orrery in Stellascape" loading="lazy">
+          <div class="media-body">
+            <h3>134 Curated Systems &amp; 590+ Guided Documentary Beats</h3>
+            <p>From your backyard horizon tonight to Kuiper Belt worlds, pulsars, exoplanet resonances, and the Local Group &mdash; all obeying our strict <strong>Rule #7 Anti-Vertigo Comfort Standard</strong>.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="video-stage" id="documentaries">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.9rem;">
+          <div>
+            <span class="eyebrow" style="margin-bottom:0.25rem;">Featured 4K Planetarium Documentary &middot; Filmed Live Inside Stellascape</span>
+            <h3 style="margin:0; font-size:1.55rem;">The Geometry of Consciousness (@Cintrinitas)</h3>
+            <p style="margin:0.3rem 0 0; color:var(--ink-dim); font-size:0.94rem; max-width:68ch;">
+              Watch our featured full-length documentary captured directly inside the Stellascape planetarium engine &mdash;
+              and subscribe to our YouTube station for ongoing 4K cosmic series and living orreries.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <a class="btn" href="https://youtu.be/E0M2JAEfOWY" target="_blank" rel="noopener noreferrer" style="padding:0.6rem 1.1rem; font-size:1rem;">Watch in 4K on YouTube &rarr;</a>
+            <a class="btn ghost" href="https://www.youtube.com/@Cintrinitas" target="_blank" rel="noopener noreferrer" style="padding:0.6rem 1.1rem; font-size:1rem;">All Episodes (@Cintrinitas)</a>
+          </div>
+        </div>
+        <div class="video-frame" id="featured-doc-frame">
+          <button type="button" class="video-facade" id="featured-doc-play" aria-label="Play Featured 4K Documentary on YouTube">
+            <img src="https://i.ytimg.com/vi/E0M2JAEfOWY/maxresdefault.jpg" onerror="this.onerror=null;this.src='img/stellascape_sgra.webp';" alt="Featured 4K Stellascape Documentary — The Geometry of Consciousness (@Cintrinitas)">
+            <span class="video-play-btn">&#9654; Play Featured 4K Documentary</span>
+          </button>
+        </div>
+        <script>
+        (function () {
+          var btn = document.getElementById('featured-doc-play');
+          var frame = document.getElementById('featured-doc-frame');
+          if (!btn || !frame) return;
+          btn.addEventListener('click', function () {
+            if (window.location.protocol === 'file:') {
+              window.open('https://youtu.be/E0M2JAEfOWY', '_blank', 'noopener,noreferrer');
+              return;
+            }
+            var ifr = document.createElement('iframe');
+            ifr.src = 'https://www.youtube.com/embed/E0M2JAEfOWY?autoplay=1&rel=0';
+            ifr.title = 'Stellascape Featured 4K Documentary — The Geometry of Consciousness (@Cintrinitas)';
+            ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+            ifr.allowFullscreen = true;
+            frame.innerHTML = '';
+            frame.appendChild(ifr);
+          });
+        })();
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. FOR PLANETARIUMS, MUSEUMS, SCHOOLS & FAMILIES -->
+  <section class="alt" id="institutions">
+    <div class="wrap">
+      <span class="eyebrow">02 &middot; Institutional, Educational &amp; Family Governance</span>
+      <h2>Built for Planetariums, Classrooms &amp; Sovereign Families</h2>
+      <p class="lead">
+        Most consumer apps bolt child safety on after a scandal. Stellascape enforces <strong>human dignity, child safety,
+        and institutional control at the PostgreSQL database layer</strong> &mdash; with zero ads, zero tracking, and zero surveillance feeds.
+      </p>
+
+      <div class="grid-4">
+        <div class="card">
+          <h4>50-Seat Museum Loaner Fleets</h4>
+          <p style="font-size:0.9rem; color:var(--ink-dim); margin:0;">
+            Museums, planetariums, and universities receive a 50-seat dome-branded Loaner Familiar fleet (expandable via written agreement). Students join via room code &mdash; zero personal data or emails required.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Planet &amp; Moons Family Accounts</h4>
+          <p style="font-size:0.9rem; color:var(--ink-dim); margin:0;">
+            Parents are the sovereign Planet; children are Moons with real-world parent-set weekly access schedules, PIN-locked exits, youth-curated stories, and zero access to public feeds or outbound links.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Works on School Wi-Fi (Port 443)</h4>
+          <p style="font-size:0.9rem; color:var(--ink-dim); margin:0;">
+            Pure browser WebGL2 with ultra-compact ~300-byte synced flight packets over standard HTTPS &mdash; runs smoothly on classroom Chromebooks, library tablets, and visitor smartphones.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Rule #7 Vestibular Comfort</h4>
+          <p style="font-size:0.9rem; color:var(--ink-dim); margin:0;">
+            Engineered to prevent motion sickness in domes and wide screens: stationary 0&deg;/s first-person horizons, capped glide speeds (&le; 5.5&deg;/s), grounded rest frames, and automatic reduced-motion support.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula brass" style="margin-top:1.4rem;">
+        <strong>Honest Dual Provenance Charter:</strong> Empirical astronomy (JPL VSOP87, IAU precession, Gaia DR2, NASA Exoplanet Archive) is always clearly separated from Cultural, Faith, Literary, and Symbolic sky traditions. <em>&ldquo;The stars belong to all of us &mdash; from Storytellers to Scientists, and all of us in between.&rdquo;</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. LIVING 3D PARTNER OBSERVATORIES & 11 VERIFIED BADGES -->
+  <section id="portals">
+    <div class="wrap">
+      <span class="eyebrow">03 &middot; Creator Economy &amp; Living 3D Portals</span>
+      <h2>Badge-Themed Partner Observatories &amp; Printable Keepsakes</h2>
+      <p class="lead">
+        Instead of sending audiences to a sterile flat link page, verified Stellascape partners receive a
+        <strong>living 3D Observatory Landing Page</strong> where guests arrive on their Magic Carpet, click the host's
+        Center Familiar to unfold its <strong>5 Deconstructed Platonic Service Petals</strong>, or tap always-on
+        <strong>badge-themed Horizon Runes</strong> &mdash; with 100% creator IP retention and verified non-paid credentials.
+      </p>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <article class="media-card contain">
+          <img src="img/stellascape_badges.webp" alt="All 11 Verified Badge Observatory Aesthetics and Custom Horizon Runes in Stellascape" loading="lazy" style="height:420px; object-fit:contain; padding:12px;">
+          <div class="media-body">
+            <h3>11 Non-Paid Verified Badges &amp; Custom Horizon Runes</h3>
+            <p>Tailored aesthetics and rune iconography for Researchers (ORCID), Planetariums, K&ndash;12 Educators, Indigenous Story Holders (TK Labels), Storytellers, Broadcasters, Faith Stewards, Dark-Sky Chapters, Composers, Astrologers, and our 4-seat Founder GM Steward Circle.</p>
+          </div>
+        </article>
+        <article class="media-card contain">
+          <img src="img/stellascape_birth_keepsake.webp" alt="Stellascape Archival Obsidian Birth Sky and Natal Chart Keepsake Broadsheet with Mini Platonic Emblems" loading="lazy" style="height:420px; object-fit:contain; padding:8px;">
+          <div class="media-body">
+            <h3>Museum-Grade Archival Birth Sky Keepsakes (PDF / PNG / SVG)</h3>
+            <p>Combines exact JPL VSOP87 planetary longitudes, Tropical/Sidereal &amp; Placidus/Whole Sign houses, real visible birth-night stars, and mini Nested Platonic emblems &mdash; paired with opt-in Adult Creator Daily Sky Dispatches arriving as 3D Messages in a Bottle.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="card brass" id="audio-partners" style="margin-top:1.5rem; background:linear-gradient(135deg, rgba(20,28,58,0.92), rgba(11,15,33,0.96));">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:1.2rem;">
+          <div style="flex:1; min-width:280px;">
+            <span class="eyebrow" style="margin-bottom:0.35rem;">Open Call &middot; Built-In Winamp Deck &amp; Concert Mode</span>
+            <h3 style="margin:0 0 0.5rem; font-size:1.55rem;">Seeking Podcast, Space Radio &amp; Ambient Composer Partners</h3>
+            <p style="margin:0 0 0.8rem; color:var(--ink-dim); font-size:0.95rem; max-width:74ch;">
+              Stellascape features a <strong>built-in Winamp player, live space radio, and real-time 8-band FFT Concert Mode</strong>
+              so guests can lean back and listen to podcasts, science shows, mythology series, and ambient albums while drifting
+              through real nebulae, black holes, and tonight's sky.
+            </p>
+            <div class="grid-3" style="gap:0.8rem; margin-top:0.75rem;">
+              <div style="background:rgba(7,10,23,0.75); border:1px solid var(--edge); border-radius:8px; padding:0.75rem 0.9rem;">
+                <strong style="color:var(--brass-bright); display:block; margin-bottom:0.2rem;">Free Curated Discovery</strong>
+                <span style="font-size:0.86rem; color:var(--ink-dim);">Featured directly in our default Winamp directory &mdash; zero cost to join, 100% credit, host-read ads untouched.</span>
+              </div>
+              <div style="background:rgba(7,10,23,0.75); border:1px solid var(--edge); border-radius:8px; padding:0.75rem 0.9rem;">
+                <strong style="color:var(--teal); display:block; margin-bottom:0.2rem;">Zero-Work 3D Visual Stage</strong>
+                <span style="font-size:0.86rem; color:var(--ink-dim);">Your existing audio pulses the guest's Star Heart &amp; M&sup2; cosmic light live &mdash; turning every episode into a planetarium show.</span>
+              </div>
+              <div style="background:rgba(7,10,23,0.75); border:1px solid var(--edge); border-radius:8px; padding:0.75rem 0.9rem;">
+                <strong style="color:var(--brass-bright); display:block; margin-bottom:0.2rem;">Your Own 3D Observatory</strong>
+                <span style="font-size:0.86rem; color:var(--ink-dim);">Every audio partner gets a Verified Badge Portal linking straight to Apple/Spotify feeds, Patreon, Bandcamp &amp; merch.</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.6rem; min-width:210px;">
+            <a class="btn" href="https://x.com/FoolsLuckStudio" target="_blank" rel="noopener noreferrer" style="justify-content:center; font-size:1.05rem;">Pitch Your Show (@FoolsLuckStudio)</a>
+            <a class="btn ghost" href="https://www.stellascape.online/" target="_blank" rel="noopener noreferrer" style="justify-content:center; font-size:1rem;">Try Built-In Winamp Live &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. STRUCTURED MATHEMATICAL PHYSICS & DUAL REALMS -->
+  <section class="alt" id="engine">
+    <div class="wrap">
+      <span class="eyebrow">04 &middot; Interactive Worlds &amp; Core Math Engine &middot; Dual Realms</span>
+      <h2>Dual Realms &amp; Math as the Driver of Magic Physics</h2>
+      <p class="lead">
+        Alongside Stellascape stands our flagship tactical JRPG saga, <strong><em>Dual Realms: Book One &mdash; The Journey of the Fool's Luck</em></strong>
+        (playable free in browser at <a href="https://www.thefoolsluck.com/#demo">thefoolsluck.com</a>).
+        Both projects share one unified mathematical foundation: <strong>Information Precipitation Theory (IPT)</strong>, modeling
         elements, blends, choirs, and world hazards through <strong>continuous hyperbolic geometry in SL(2, &#8477;)</strong>
-        and the exceptional Lie algebra ladder (<strong>G<sub>2</sub> &rarr; F<sub>4</sub></strong>). Because the laws
-        are structural rather than ad-hoc, mastery earned in Book One carries straight into every future title in the saga.
+        and the exceptional Lie algebra ladder (<strong>G<sub>2</sub> &rarr; F<sub>4</sub></strong>).
       </p>
 
       <div class="grid-3">
@@ -408,10 +695,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <!-- 2. MBTI LEMNISCATE OPERATORS & LIVE JULIA-SET HAZARD LAB -->
-  <section class="alt" id="mbti-lab">
+  <!-- 05. MBTI LEMNISCATE OPERATORS & LIVE JULIA-SET HAZARD LAB -->
+  <section id="mbti-lab">
     <div class="wrap">
-      <span class="eyebrow">02 &middot; Live Engine Lab &middot; scripts/core/hazards.gd</span>
+      <span class="eyebrow">05 &middot; Live Engine Lab &middot; scripts/core/hazards.gd</span>
       <h2>MBTI Lemniscate Operators &amp; Fractal Dungeon Hazards</h2>
       <p class="lead">
         Who you bring into a dungeon physically reshapes its elemental hazards. Our hazard engine factors your
@@ -575,10 +862,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <!-- 3. GRIMOIRE ELEMENTAL WHEELS, 15 BLENDS & 12 SHAPES -->
-  <section id="grimoire-lab">
+  <!-- 06. GRIMOIRE ELEMENTAL WHEELS, 15 BLENDS & 12 SHAPES -->
+  <section class="alt" id="grimoire-lab">
     <div class="wrap">
-      <span class="eyebrow">03 &middot; Live Grimoire Explorer &middot; data/weaves.json &amp; ipt_math.gd</span>
+      <span class="eyebrow">06 &middot; Live Grimoire Explorer &middot; data/weaves.json &amp; ipt_math.gd</span>
       <h2>The Grimoire: Elemental Wheels, Blends, Negations &amp; Shapes</h2>
       <p class="lead">
         Every spell in <em>Dual Realms</em> is a sung composition built on three brass wheels:
@@ -688,10 +975,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <!-- 4. MULTI-MODAL PLAY STYLES -->
-  <section class="alt" id="multimodal">
+  <!-- 07. MULTI-MODAL PLAY STYLES -->
+  <section id="multimodal">
     <div class="wrap">
-      <span class="eyebrow">04 &middot; Anti-Fatigue Design Philosophy</span>
+      <span class="eyebrow">07 &middot; Anti-Fatigue Design Philosophy</span>
       <h2>Multi-Modal Play Styles Built to Prevent Systems Fatigue</h2>
       <p class="lead">
         Even great tactical RPGs can turn repetitive after 30 hours of identical grid fights. Fool's Luck Studios
@@ -735,10 +1022,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <!-- 5. THE DUAL WORLDS LORE BIBLE, MAPS & ART -->
-  <section id="lore">
+  <!-- 08. THE DUAL WORLDS LORE BIBLE, MAPS & ART -->
+  <section class="alt" id="lore">
     <div class="wrap">
-      <span class="eyebrow">05 &middot; Worldbuilding, Lore Bible &amp; Visual Scale</span>
+      <span class="eyebrow">08 &middot; Worldbuilding, Lore Bible &amp; Visual Scale</span>
       <h2>The <em>Dual Worlds</em> Lore Bible, Maps &amp; Art</h2>
       <p class="lead">
         Every Fool's Luck Studios release draws from the original <strong><em>Dual Worlds</em> book saga</strong> &mdash;
@@ -801,33 +1088,35 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <!-- 6. FLAGSHIP RELEASE & STUDIO CONTACT -->
-  <section class="alt" id="play">
+  <!-- 09. LAUNCH BOTH FLAGSHIPS, FOUNDER & INSTITUTIONAL CONTACT -->
+  <section id="play">
     <div class="wrap">
       <div class="cta-banner">
         <div>
-          <span class="eyebrow">Playable Right Now &middot; Beta 0.3.0 + Free Demo</span>
-          <h2>Don't Just Watch a Trailer &mdash; Jump Straight In</h2>
+          <span class="eyebrow">Live Right Now &middot; Zero-Install WebGL2 &amp; Playable Demo</span>
+          <h2>Step Under the Stars &mdash; or Board <em>The Fool's Luck</em></h2>
           <p style="color:var(--ink-dim); margin:0 0 1.25rem;">
-            Try <strong>Chapter 1: Stormspire Falls</strong>, the <strong>Byvern Balloon Bullet-Hell First Flight</strong>,
-            and all of <strong>Map 1: The Coast Below Stormspire</strong> (Sylvanheim, Rootharbor, 4 MBTI-fractal dungeons,
-            10 side events, and the Three Moons Circus Fleet) <strong>free right in your browser</strong> &mdash; or download
-            the full-fidelity lossless Desktop Demo for Windows, macOS, and Linux. Saves carry straight into Full Beta 0.3.0!
+            Explore <strong>Stellascape</strong> free in your browser right now (real JPL/Gaia skies, 134 cosmic systems,
+            4,868 NASA Exoplanets, and guided voyages) &mdash; or play Chapter 1 and Map 1 of
+            <strong><em>Dual Realms: The Journey of the Fool's Luck</em></strong> free in browser or lossless Desktop Demo.
+            Planetariums, museums, educators, creators, and investors interested in pilots or partnerships are warmly welcome to connect.
           </p>
           <div class="btn-row" style="margin:0;">
-            <a class="btn" href="https://www.thefoolsluck.com/#demo">Play Free Browser Demo</a>
-            <a class="btn ghost" href="https://omegcrash.itch.io/dual-realms-journey-of-the-fools-luck">Desktop Demo &amp; Full Game on itch.io</a>
+            <a class="btn" href="https://www.stellascape.online/">Launch Stellascape Free</a>
+            <a class="btn ghost" href="https://www.thefoolsluck.com/#demo">Play Dual Realms Demo</a>
+            <a class="btn ghost" href="https://omegcrash.itch.io/dual-realms-journey-of-the-fools-luck">itch.io Releases</a>
           </div>
         </div>
-        <div class="card" style="background:rgba(11,15,33,0.9); border-color:var(--edge);">
-          <h3 style="margin-bottom:0.65rem;">Studio Fact Sheet &amp; Links</h3>
-          <ul style="list-style:none; padding:0; margin:0; font-size:0.93rem; color:var(--ink-dim); display:grid; gap:0.45rem;">
-            <li><strong style="color:var(--ink);">Studio:</strong> Fool's Luck Studios (George Foley)</li>
-            <li><strong style="color:var(--ink);">Engine:</strong> Godot 4.3 + Custom IPT / Lie-Algebra Physics</li>
-            <li><strong style="color:var(--ink);">Flagship Site:</strong> <a href="https://www.thefoolsluck.com">www.thefoolsluck.com</a></li>
+        <div class="card" style="background:rgba(11,15,33,0.92); border-color:var(--brass-dim);">
+          <h3 style="margin-bottom:0.65rem;">Founder &amp; Studio Fact Sheet</h3>
+          <ul style="list-style:none; padding:0; margin:0; font-size:0.92rem; color:var(--ink-dim); display:grid; gap:0.45rem;">
+            <li><strong style="color:var(--ink);">Founder &amp; Chief Product Architect:</strong> George Foley (Michelin &amp; Forbes Five-Star Hospitality Leader turned Spatial Product Architect)</li>
+            <li><strong style="color:var(--ink);">Flagship Platform:</strong> <a href="https://www.stellascape.online">www.stellascape.online</a> (WebGL2 / Three.js / JPL VSOP87 / Supabase RLS)</li>
+            <li><strong style="color:var(--ink);">Flagship Game:</strong> <a href="https://www.thefoolsluck.com">www.thefoolsluck.com</a> (Godot 4.3 &middot; 7 itch.io channels)</li>
             <li><strong style="color:var(--ink);">itch.io Studio Hub:</strong> <a href="https://omegcrash.itch.io">omegcrash.itch.io</a></li>
-            <li><strong style="color:var(--ink);">Updates &amp; Contact (X):</strong> <a href="https://x.com/DRTheFoolsLuck">@DRTheFoolsLuck</a></li>
-            <li><strong style="color:var(--ink);">Accessibility:</strong> Built-in Atkinson Hyperlegible &amp; OpenDyslexic fonts, scalable text, full controller support</li>
+            <li><strong style="color:var(--ink);">YouTube 4K Documentaries:</strong> <a href="https://www.youtube.com/@Cintrinitas">@Cintrinitas (The Geometry of Consciousness)</a></li>
+            <li><strong style="color:var(--ink);">Studio X / Updates:</strong> <a href="https://x.com/FoolsLuckStudio">@FoolsLuckStudio</a></li>
+            <li><strong style="color:var(--ink);">Standards:</strong> Rule #7 Anti-Vertigo Comfort, COPPA-Safe Planet/Moon Architecture, Atkinson Hyperlegible &amp; OpenDyslexic Accessibility</li>
           </ul>
         </div>
       </div>
@@ -838,11 +1127,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <footer>
   <div class="wrap">
-    <div>&copy; 2026 Fool's Luck Studios &middot; George Foley. Based on the <em>Dual Worlds</em> book saga. Built with Godot 4.3.</div>
-    <div style="display:flex; gap:1.1rem;">
-      <a href="https://www.thefoolsluck.com">Dual Realms Game Site</a>
+    <div>&copy; 2026 Fool's Luck Studios &middot; George Foley. Home of <em>Stellascape</em> and the <em>Dual Worlds / Dual Realms</em> saga.</div>
+    <div style="display:flex; gap:1.1rem; flex-wrap:wrap;">
+      <a href="https://www.stellascape.online">Stellascape</a>
+      <a href="https://www.youtube.com/@Cintrinitas">YouTube (@Cintrinitas)</a>
+      <a href="https://www.thefoolsluck.com">Dual Realms</a>
       <a href="https://omegcrash.itch.io">itch.io</a>
-      <a href="https://x.com/DRTheFoolsLuck">@DRTheFoolsLuck</a>
+      <a href="https://x.com/FoolsLuckStudio">X (@FoolsLuckStudio)</a>
     </div>
   </div>
 </footer>
