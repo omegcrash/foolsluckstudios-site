@@ -87,8 +87,9 @@ code, .eq {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
 }
 .brand {
-  font-family: "Alagard", Georgia, serif;
-  font-size: 1.35rem; color: var(--brass); letter-spacing: 0.03em;
+  font-family: "Atkinson", system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: 1.28rem; color: var(--brass-bright); letter-spacing: 0.01em;
   text-decoration: none !important; display: flex; align-items: center; gap: 0.55rem;
 }
 .brand-dot {
@@ -101,23 +102,72 @@ code, .eq {
 .nav-links a:hover { color: var(--brass-bright); }
 .nav-cta {
   background: var(--brass); color: #161005 !important;
-  padding: 0.42rem 0.95rem; border-radius: 6px;
-  font-family: "Alagard", Georgia, serif; font-size: 1rem; letter-spacing: 0.02em;
+  padding: 0.48rem 1.05rem; border-radius: 7px;
+  font-family: "Atkinson", system-ui, sans-serif; font-weight: 700; font-size: 0.96rem; letter-spacing: 0.01em;
 }
 .nav-cta:hover { background: var(--brass-bright); text-decoration: none !important; }
 
 /* Layout */
 .wrap { max-width: 1220px; margin: 0 auto; padding: 0 1.25rem; }
-section { padding: 4.4rem 0; border-bottom: 1px solid rgba(47, 59, 105, 0.65); }
+section { padding: 3.8rem 0; border-bottom: 1px solid rgba(47, 59, 105, 0.65); }
 section.alt { background: linear-gradient(180deg, rgba(19, 25, 50, 0.55), rgba(11, 15, 33, 0.9)); }
-h1, h2, h3, h4 { font-family: "Alagard", Georgia, serif; font-weight: normal; line-height: 1.15; margin: 0 0 0.7rem; }
-h2 { font-size: clamp(2rem, 4.4vw, 3rem); color: var(--brass); }
-h3 { font-size: 1.45rem; color: var(--brass-bright); }
+h1, h2, h3, h4 { font-family: "Atkinson", system-ui, -apple-system, sans-serif; font-weight: 700; line-height: 1.16; margin: 0 0 0.7rem; letter-spacing: -0.01em; }
+.rpg-section h2, .rpg-section h3 { font-family: "Alagard", Georgia, serif; font-weight: normal; letter-spacing: 0.01em; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); color: var(--brass-bright); }
+h3 { font-size: 1.35rem; color: var(--brass-bright); }
 .eyebrow {
-  text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.82rem; font-weight: 700;
   color: var(--teal); margin-bottom: 0.55rem; display: block;
 }
-.lead { max-width: 78ch; color: var(--ink-dim); font-size: 1.08rem; margin: 0 0 1.8rem; }
+.lead { max-width: 72ch; color: var(--ink-dim); font-size: 1.08rem; margin: 0 0 1.6rem; }
+
+/* Progressive Disclosure Accordions (keeps first 60s clean, deep math 1 click away) */
+details.deeper-box {
+  margin-top: 1.25rem;
+  background: rgba(15, 21, 44, 0.82);
+  border: 1px solid rgba(226, 181, 90, 0.36);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+}
+details.deeper-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--brass-bright);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+details.deeper-box summary::-webkit-details-marker { display: none; }
+details.deeper-box summary::after {
+  content: "Show ▾";
+  font-size: 0.86rem;
+  color: var(--teal);
+  background: rgba(95, 214, 200, 0.12);
+  border: 1px solid rgba(95, 214, 200, 0.35);
+  border-radius: 999px;
+  padding: 0.18rem 0.7rem;
+}
+details.deeper-box[open] summary::after { content: "Hide ▴"; }
+details.deeper-box .deeper-inner { margin-top: 1.15rem; }
+
+/* Nonintrusive Documentary Metadata Bar */
+.doc-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.8rem; margin-top: 0.95rem; padding: 0.75rem 1rem;
+  border-radius: 10px; background: rgba(7, 10, 23, 0.78); border: 1px solid var(--edge);
+  font-size: 0.92rem; color: var(--ink-dim);
+}
+.doc-meta-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.doc-meta-pill {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.34rem 0.8rem; border-radius: 999px;
+  background: rgba(95, 214, 200, 0.10); border: 1px solid rgba(95, 214, 200, 0.32);
+  color: #bdf4ec !important; font-size: 0.86rem; font-weight: 700; text-decoration: none !important;
+}
+.doc-meta-pill:hover { background: rgba(95, 214, 200, 0.22); border-color: var(--teal); }
 
 /* Hero */
 .hero {
@@ -132,13 +182,13 @@ h3 { font-size: 1.45rem; color: var(--brass-bright); }
 }
 .hero-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 2.2rem; align-items: center; }
 .hero-grid > * { min-width: 0; }
-.hero h1 { font-size: clamp(2.8rem, 6.2vw, 4.8rem); color: var(--brass); text-shadow: 0 4px 24px rgba(0,0,0,0.7); }
-.hero-sub { font-size: 1.22rem; color: var(--ink); max-width: 58ch; margin: 0.5rem 0 1.5rem; }
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin: 1.4rem 0 1.8rem; }
+.hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.85rem); color: #fff6df; text-shadow: 0 4px 24px rgba(0,0,0,0.7); }
+.hero-sub { font-size: 1.18rem; color: #e6ecf8; max-width: 56ch; margin: 0.6rem 0 1.4rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin: 1.3rem 0 1.4rem; }
 .btn {
   display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.82rem 1.45rem; border-radius: 7px; font-weight: 700;
-  font-family: "Alagard", Georgia, serif; font-size: 1.18rem; letter-spacing: 0.02em;
+  padding: 0.82rem 1.45rem; border-radius: 8px; font-weight: 700;
+  font-family: "Atkinson", system-ui, sans-serif; font-size: 1.05rem; letter-spacing: 0.01em;
   background: var(--brass); color: #161005; border: 2px solid var(--brass);
   cursor: pointer; text-decoration: none !important; transition: transform 0.12s, background 0.15s;
 }
@@ -158,8 +208,8 @@ h3 { font-size: 1.45rem; color: var(--brass-bright); }
 .stat-box {
   background: rgba(19, 25, 50, 0.85); border: 1px solid var(--edge); border-radius: 9px; padding: 0.95rem 1.1rem;
 }
-.stat-box strong { display: block; font-family: "Alagard", Georgia, serif; font-size: 1.35rem; color: var(--brass); }
-.stat-box span { font-size: 0.9rem; color: var(--ink-dim); }
+.stat-box strong { display: block; font-family: "Atkinson", system-ui, sans-serif; font-weight: 700; font-size: 1.18rem; color: var(--brass-bright); margin-bottom: 0.2rem; }
+.stat-box span { font-size: 0.94rem; color: var(--ink-dim); }
 
 /* Cards & formula blocks */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
@@ -328,8 +378,9 @@ tr:last-child td { border-bottom: 0; }
   background: rgba(11, 15, 33, 0.88);
   border: 2px solid var(--brass);
   color: var(--brass-bright);
-  font-family: "Alagard", Georgia, serif;
-  font-size: 1.25rem;
+  font-family: "Atkinson", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.12rem;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(8px);
 }
@@ -358,6 +409,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (max-width: 600px) {
   .canvas-pair, .match-bars { grid-template-columns: 1fr; }
   .stat-strip { grid-template-columns: 1fr; }
+  .wrap, .nav-inner { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .nav-links { gap: 0.65rem; font-size: 0.88rem; }
+  .hero h1 { font-size: 2.05rem; }
+  .hero-sub { font-size: 1rem; }
+  .btn { width: 100%; justify-content: center; }
+  .card, .hero-card, .video-stage, .lab, .cta-banner { max-width: 100%; overflow-wrap: anywhere; }
 }
 </style>
 </head>
@@ -381,45 +438,40 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow">Hospitality-First Spatial Astronomy &amp; Interactive Worlds &middot; Founded by George Foley</span>
-        <h1>Fool's Luck Studios</h1>
+        <span class="eyebrow">Fool's Luck Studios &middot; Real-Time 3D Browser Planetarium</span>
+        <h1>Explore Real Stars &mdash; Right in Your Browser.</h1>
         <p class="hero-sub">
-          We build <strong>calm digital third places under real stars</strong> &mdash; led by our flagship platform
-          <strong>Stellascape</strong> (a zero-install 3D browser planetarium, classroom &amp; museum fleet engine, and
-          living creator observatory) alongside our math-driven tactical RPG saga, <em>Dual Realms</em>.
+          <strong>Stellascape</strong> is a free, zero-install 3D Observatory powered by real NASA &amp; ESA astronomy &mdash;
+          built for curious stargazers, families, classrooms, planetariums, and storytellers.
         </p>
         <div class="btn-row">
-          <a class="btn" href="https://www.stellascape.online/">Launch Stellascape Free</a>
-          <a class="btn ghost" href="#institutions">For Planetariums &amp; Schools</a>
-          <a class="btn ghost" href="https://www.thefoolsluck.com/#demo">Play Dual Realms Demo</a>
+          <a class="btn" href="https://www.stellascape.online/">Launch Stellascape Free &rarr;</a>
+          <a class="btn ghost" href="#documentaries">&#9654; Watch 4K Documentary</a>
+        </div>
+        <div style="font-size:0.95rem; color:var(--ink-dim);">
+          No download &middot; No ads &middot; Also home to our tactical RPG saga <a href="https://www.thefoolsluck.com/#demo"><em>Dual Realms</em></a>.
         </div>
       </div>
       <div class="hero-card">
-        <img src="img/stellascape_hero.jpg" alt="Stellascape 3-Seat Ship of the Imagination facing the Solar System and 8K Gaia Milky Way">
-        <div style="font-size:0.92rem; color:var(--ink-dim);">
-          <strong style="color:var(--brass-bright);">Flagship Platform:</strong> <em>Stellascape</em> &mdash;
-          134 curated cosmic systems, 4,868 NASA Exoplanet Archive hosts, 8K Gaia DR2 Milky Way &amp; Hubble Ultra Deep Field domes,
-          and COPPA-safe family &amp; classroom fleets running live in any browser at <a href="https://www.stellascape.online/">stellascape.online</a>.
+        <img src="img/stellascape_hero.jpg" alt="Stellascape 3D Observatory facing the Solar System and 8K Gaia Milky Way">
+        <div style="font-size:0.95rem; color:var(--ink-dim);">
+          <strong style="color:var(--brass-bright);">Start in 1 Click:</strong> Arrive in our live Solar System, check tonight's real sky over your town, or put on built-in space radio &amp; podcasts.
         </div>
       </div>
     </div>
 
     <div class="stat-strip">
       <div class="stat-box">
-        <strong>Stellascape (Flagship)</strong>
-        <span>Real JPL VSOP87 / Gaia DR2 / NASA Exoplanet 3D Observatory in any browser</span>
+        <strong>Real NASA &amp; ESA Astronomy</strong>
+        <span>134 curated worlds, 4,868 NASA exoplanets &amp; 8K Gaia Milky Way</span>
       </div>
       <div class="stat-box">
-        <strong>Planet &amp; Moons Governance</strong>
-        <span>50-seat COPPA-safe museum fleets, parent-scheduled child access &amp; zero ads</span>
+        <strong>Safe for Families &amp; Schools</strong>
+        <span>50-seat museum fleets, parent schedules &amp; zero ads or tracking</span>
       </div>
       <div class="stat-box">
-        <strong>11-Badge Partner Portals</strong>
-        <span>Living 3D Observatories, Stardust Trail tours &amp; archival Birth Sky PDFs</span>
-      </div>
-      <div class="stat-box">
-        <strong>Dual Realms (Sister Saga)</strong>
-        <span>SL(2, &#8477;) sung magic, MBTI &times; Julia labs &amp; playable 7-channel Godot JRPG</span>
+        <strong>Built-In Radio &amp; 3D Portals</strong>
+        <span>Winamp podcast deck, guided tours &amp; printable birth-sky keepsakes</span>
       </div>
     </div>
   </div>
@@ -427,74 +479,21 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <main>
 
-  <!-- 01. FLAGSHIP PLATFORM: STELLASCAPE -->
+  <!-- 01. FEATURED 4K DOCUMENTARY + STELLASCAPE OVERVIEW (HOOK IN FIRST 30 SECONDS!) -->
   <section id="stellascape">
     <div class="wrap">
-      <span class="eyebrow">01 &middot; Flagship Offering &middot; www.stellascape.online</span>
-      <h2>Stellascape: The Living Celestial Third Place</h2>
-      <p class="lead">
-        Born as the cosmic foundation for the <em>Dual Worlds</em> universe and shaped by <strong>Forbes Five-Star guest hospitality</strong>,
-        Stellascape brings real NASA, ESA, and JPL astronomy into a serene, zero-install 3D Observatory designed for
-        <strong>scientists, planetariums, educators, storytellers, composers, symbolic sky readers, and families</strong> alike.
-      </p>
-
-      <div class="grid-3" style="margin-bottom:1.6rem;">
-        <div class="card brass">
-          <h3>Real Observatory Astronomy</h3>
-          <p style="font-size:0.93rem; color:var(--ink-dim); margin:0;">
-            Powered by <strong>JPL VSOP87 / NOVAS</strong> ephemerides, <strong>8K Gaia DR2 Milky Way</strong> and
-            <strong>Hubble Ultra Deep Field</strong> 360&deg; sky domes, <strong>4,868 NASA Exoplanet Archive</strong> hosts,
-            SGP4 satellite tracking, and any historical or birthday night sky from 150+ world cities.
-          </p>
-        </div>
-        <div class="card brass">
-          <h3>The 3-Seat Ship &amp; Stardust Trail</h3>
-          <p style="font-size:0.93rem; color:var(--ink-dim); margin:0;">
-            Ride your own unique 1-of-1 forged 3D <strong>Familiar</strong> (Center) alongside a visiting
-            <strong>Educator, Narrator, or Friend</strong> (Left) and a resident <strong>Domain Docent</strong> (Right).
-            Build Carl Sagan-grade guided tours in 5 minutes with prebaked anti-vertigo flights and DMCA-free music.
-          </p>
-        </div>
-        <div class="card brass">
-          <h3>3D Birth Orrery &amp; Keepsake Press</h3>
-          <p style="font-size:0.93rem; color:var(--ink-dim); margin:0;">
-            Inside the private Inner Sanctum, generate a real JPL-exact <strong>3D Geocentric Nested-Platonic Birth Orrery</strong>,
-            bloom it overhead as your personal <strong>Sanctum Night-Sky Canopy</strong>, and export museum-grade
-            <strong>Archival Parchment or Obsidian Night US-Letter PDFs</strong>.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <article class="media-card">
-          <img src="img/stellascape_sgra.webp" alt="Sagittarius A* supermassive black hole gravity funnel with S-stars in Stellascape" loading="lazy">
-          <div class="media-body">
-            <h3>Relativistic Black Holes, Nebulae &amp; M&sup2; Harmonics</h3>
-            <p>Explore raymarched black holes (Sgr A*, M87*, Cygnus X-1), volumetric nebulae, and harmonic M&sup2; geometry rendered live in WebGL2 with zero downloads.</p>
-          </div>
-        </article>
-        <article class="media-card">
-          <img src="img/stellascape_orrery.webp" alt="Complete 34-world Outer Solar System and Kuiper Belt Orrery in Stellascape" loading="lazy">
-          <div class="media-body">
-            <h3>134 Curated Systems &amp; 590+ Guided Documentary Beats</h3>
-            <p>From your backyard horizon tonight to Kuiper Belt worlds, pulsars, exoplanet resonances, and the Local Group &mdash; all obeying our strict <strong>Rule #7 Anti-Vertigo Comfort Standard</strong>.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="video-stage" id="documentaries">
+      <div class="video-stage" id="documentaries" style="margin-top:0; margin-bottom:2.8rem;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.9rem;">
           <div>
-            <span class="eyebrow" style="margin-bottom:0.25rem;">Featured 4K Planetarium Documentary &middot; Filmed Live Inside Stellascape</span>
-            <h3 style="margin:0; font-size:1.55rem;">The Geometry of Consciousness (@Cintrinitas)</h3>
-            <p style="margin:0.3rem 0 0; color:var(--ink-dim); font-size:0.94rem; max-width:68ch;">
-              Watch our featured full-length documentary captured directly inside the Stellascape planetarium engine &mdash;
-              and subscribe to our YouTube station for ongoing 4K cosmic series and living orreries.
+            <span class="eyebrow" style="margin-bottom:0.25rem;">Watch First &middot; Filmed Live Inside Stellascape in Native 4K</span>
+            <h2 style="margin:0; font-size:clamp(1.5rem, 3vw, 2.1rem);">The Geometry of Consciousness (@Cintrinitas)</h2>
+            <p style="margin:0.35rem 0 0; color:var(--ink-dim); font-size:0.98rem; max-width:66ch;">
+              Every star, black hole, and orbit in our 4K documentary series is rendered live inside Stellascape &mdash; and you can fly straight into any scene yourself.
             </p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-            <a class="btn" href="https://youtu.be/E0M2JAEfOWY" target="_blank" rel="noopener noreferrer" style="padding:0.6rem 1.1rem; font-size:1rem;">Watch in 4K on YouTube &rarr;</a>
-            <a class="btn ghost" href="https://www.youtube.com/@Cintrinitas" target="_blank" rel="noopener noreferrer" style="padding:0.6rem 1.1rem; font-size:1rem;">All Episodes (@Cintrinitas)</a>
+            <a class="btn" href="https://youtu.be/E0M2JAEfOWY" target="_blank" rel="noopener noreferrer" style="padding:0.6rem 1.1rem; font-size:0.96rem;">Watch in 4K on YouTube &rarr;</a>
+            <a class="btn ghost" href="https://www.youtube.com/@Cintrinitas" target="_blank" rel="noopener noreferrer" style="padding:0.6rem 1.1rem; font-size:0.96rem;">All Episodes (@Cintrinitas)</a>
           </div>
         </div>
         <div class="video-frame" id="featured-doc-frame">
@@ -503,6 +502,21 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <span class="video-play-btn">&#9654; Play Featured 4K Documentary</span>
           </button>
         </div>
+        <div class="doc-meta-bar">
+          <span><strong>Explore these exact scenes live:</strong></span>
+          <div class="doc-meta-links">
+            <a class="doc-meta-pill" href="https://www.stellascape.online/?system=solar" target="_blank" rel="noopener noreferrer">Solar System &#8599;</a>
+            <a class="doc-meta-pill" href="https://www.stellascape.online/?system=sgr" target="_blank" rel="noopener noreferrer">Sagittarius A* Black Hole &#8599;</a>
+            <a class="doc-meta-pill" href="https://www.stellascape.online/?system=sky" target="_blank" rel="noopener noreferrer">Tonight's Backyard Sky &#8599;</a>
+            <a class="doc-meta-pill" href="https://www.stellascape.online/?system=orion" target="_blank" rel="noopener noreferrer">Orion Nebula &#8599;</a>
+          </div>
+        </div>
+        <details class="deeper-box" style="margin-top:0.85rem; padding:0.65rem 1rem;">
+          <summary style="font-size:0.92rem;">Documentary Science Data &amp; Open-Source Attribution</summary>
+          <div class="deeper-inner" style="font-size:0.9rem; color:var(--ink-dim); margin-top:0.65rem;">
+            Built on public scientific catalogs: NASA Goddard SVS Deep Star Maps (ESA Gaia DR2), Hubble Ultra Deep Field (NASA/ESA, CC BY 4.0), NASA Exoplanet Archive (Caltech/IPAC), JPL VSOP87 planetary positions via <code>astronomy-engine</code> (MIT), CelesTrak SGP4 satellites via <code>satellite.js</code> (MIT), and original 4K motion-comfort cinematography (&le; 5.5&deg;/s glides, 60 fps CFR).
+          </div>
+        </details>
         <script>
         (function () {
           var btn = document.getElementById('featured-doc-play');
@@ -524,6 +538,51 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           });
         })();
         </script>
+      </div>
+
+      <span class="eyebrow">01 &middot; How It Works &middot; www.stellascape.online</span>
+      <h2>Start Simple. Discover the Universe One Layer at a Time.</h2>
+      <p class="lead">
+        You start in our familiar Solar System with a calm 5-button dock and zero jargon &mdash; then unlock
+        deep-space telescopes, live satellites, guided tours, and your own 3D star companion at your own pace.
+      </p>
+
+      <div class="grid-3" style="margin-bottom:1.6rem;">
+        <div class="card brass">
+          <h3>1. Real Night Skies &amp; Planets</h3>
+          <p style="font-size:0.95rem; color:var(--ink-dim); margin:0;">
+            Check tonight's exact stars, Moon, planets, and live ISS overhead from 150+ cities &mdash; or dial in any birthday or historical sky.
+          </p>
+        </div>
+        <div class="card brass">
+          <h3>2. Guided Tours &amp; Built-In Radio</h3>
+          <p style="font-size:0.95rem; color:var(--ink-dim); margin:0;">
+            Take reader-paced narrated tours (text stays on screen until you click Next) while listening to live space radio &amp; astronomy podcasts.
+          </p>
+        </div>
+        <div class="card brass">
+          <h3>3. Your Own 3D Companion &amp; Keepsakes</h3>
+          <p style="font-size:0.95rem; color:var(--ink-dim); margin:0;">
+            Explore as a guest with <strong>Alpha Prime</strong> &mdash; or create a free account to mint your own 1-of-1 Familiar and print archival Birth Sky PDFs.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="media-card">
+          <img src="img/stellascape_sgra.webp" alt="Sagittarius A* supermassive black hole gravity funnel with S-stars in Stellascape" loading="lazy">
+          <div class="media-body">
+            <h3>Black Holes, Nebulae &amp; Multi-Wavelength Views</h3>
+            <p>Fly around Sagittarius A*, M87*, and iconic nebulae rendered live in WebGL2 &mdash; with 1-click JWST Infrared, Chandra X-Ray, and ALMA Radio views.</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="img/stellascape_orrery.webp" alt="Complete 34-world Outer Solar System and Kuiper Belt Orrery in Stellascape" loading="lazy">
+          <div class="media-body">
+            <h3>134 Curated Worlds &mdash; Built for Motion Comfort</h3>
+            <p>Every scene obeys our strict <strong>Anti-Vertigo Comfort Standard</strong>: stationary first-person horizons, gentle glides (&le; 5.5&deg;/s), and zero sudden camera spins.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -635,18 +694,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </section>
 
   <!-- 04. STRUCTURED MATHEMATICAL PHYSICS & DUAL REALMS -->
-  <section class="alt" id="engine">
+  <section class="alt rpg-section" id="engine">
     <div class="wrap">
-      <span class="eyebrow">04 &middot; Interactive Worlds &amp; Core Math Engine &middot; Dual Realms</span>
-      <h2>Dual Realms &amp; Math as the Driver of Magic Physics</h2>
+      <span class="eyebrow">04 &middot; Sister Game Saga &middot; Dual Realms (Godot Tactical JRPG)</span>
+      <h2>Dual Realms &amp; The Math Engine Underneath</h2>
       <p class="lead">
-        Alongside Stellascape stands our flagship tactical JRPG saga, <strong><em>Dual Realms: Book One &mdash; The Journey of the Fool's Luck</em></strong>
-        (playable free in browser at <a href="https://www.thefoolsluck.com/#demo">thefoolsluck.com</a>).
-        Both projects share one unified mathematical foundation: <strong>Information Precipitation Theory (IPT)</strong>, modeling
-        elements, blends, choirs, and world hazards through <strong>continuous hyperbolic geometry in SL(2, &#8477;)</strong>
-        and the exceptional Lie algebra ladder (<strong>G<sub>2</sub> &rarr; F<sub>4</sub></strong>).
+        Alongside Stellascape stands our playable tactical JRPG, <strong><em>Dual Realms: Book One &mdash; The Journey of the Fool's Luck</em></strong>
+        (<a href="https://www.thefoolsluck.com/#demo">play the free browser demo</a>). Both projects share one harmonic geometric engine &mdash; expand the specs below if you want the exact Lie-algebra equations.
       </p>
 
+      <details class="deeper-box">
+        <summary>Go Deeper: Exact SL(2, &#8477;), G<sub>2</sub> &amp; F<sub>4</sub> Magic Physics Equations</summary>
+        <div class="deeper-inner">
       <div class="grid-3">
         <div class="card brass">
           <h3>G<sub>2</sub> Roots as SL(2, &#8477;) Boosts</h3>
@@ -692,23 +751,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </p>
         </div>
       </div>
+        </div>
+      </details>
     </div>
   </section>
 
   <!-- 05. MBTI LEMNISCATE OPERATORS & LIVE JULIA-SET HAZARD LAB -->
-  <section id="mbti-lab">
+  <section class="rpg-section" id="mbti-lab">
     <div class="wrap">
-      <span class="eyebrow">05 &middot; Live Engine Lab &middot; scripts/core/hazards.gd</span>
-      <h2>MBTI Lemniscate Operators &amp; Fractal Dungeon Hazards</h2>
+      <span class="eyebrow">05 &middot; Live Interactive Math Lab &middot; Dual Realms</span>
+      <h2>Interactive Party Resonance &amp; Fractal Hazard Lab</h2>
       <p class="lead">
-        Who you bring into a dungeon physically reshapes its elemental hazards. Our hazard engine factors your
-        entering company into <strong>4 bounded MBTI coordinates</strong>, builds a bounded <strong>SL(2, &#8477;)
-        perturbation operator</strong>, composes it non-commutatively onto the dungeon's anchor holonomy, and maps
-        the resulting hyperbolic boost and <strong>Wigner rotation &phi;</strong> through the <strong>Mandelbrot
-        cardioid / lemniscate operator</strong> into a live <strong>filled Julia set K<sub>c</sub></strong>.
+        Try the live simulator below: move any slider or click a party preset to watch how your squad's composition reshapes a dungeon's fractal hazard map in real time.
       </p>
 
-      <div class="grid-4" style="margin-bottom:1.4rem;">
+      <details class="deeper-box" style="margin-bottom:1.3rem;">
+        <summary>Go Deeper: 4-Step MBTI &rarr; SL(2, &#8477;) &rarr; Julia Set Equations</summary>
+        <div class="deeper-inner">
+      <div class="grid-4" style="margin-bottom:0;">
         <div class="card">
           <h4>1. Party MBTI Factoring</h4>
           <p style="font-size:0.88rem; color:var(--ink-dim); margin:0;">
@@ -745,6 +805,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </p>
         </div>
       </div>
+        </div>
+      </details>
 
       <div class="lab">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.8rem; margin-bottom:0.8rem;">
@@ -831,7 +893,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </div>
       </div>
 
-      <div class="grid-3" style="margin-top:1.5rem;">
+      <details class="deeper-box">
+        <summary>Go Deeper: Worked Tactical Examples (Counter-Attuning, Shear &amp; Surge)</summary>
+        <div class="deeper-inner">
+      <div class="grid-3" style="margin-top:0;">
         <div class="card">
           <h4>Worked Example: Counter-Attuning</h4>
           <p style="font-size:0.92rem; color:var(--ink-dim); margin:0;">
@@ -859,11 +924,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </p>
         </div>
       </div>
+        </div>
+      </details>
     </div>
   </section>
 
   <!-- 06. GRIMOIRE ELEMENTAL WHEELS, 15 BLENDS & 12 SHAPES -->
-  <section class="alt" id="grimoire-lab">
+  <section class="alt rpg-section" id="grimoire-lab">
     <div class="wrap">
       <span class="eyebrow">06 &middot; Live Grimoire Explorer &middot; data/weaves.json &amp; ipt_math.gd</span>
       <h2>The Grimoire: Elemental Wheels, Blends, Negations &amp; Shapes</h2>
@@ -878,6 +945,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div style="margin-bottom:1.4rem;">
         <img src="https://www.thefoolsluck.com/img/v2/grimoire.webp" alt="The in-game brass Grimoire wheels for elements, blends, and musical shapes" style="border-radius:10px; border:1px solid var(--brass-dim); width:100%;">
       </div>
+        </div>
+      </details>
 
       <div class="lab">
         <div class="grim-grid">
@@ -948,8 +1017,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </div>
       </div>
 
-      <!-- Complete 15-Blend Creation vs Negation Table -->
-      <h3 style="margin-top:2.4rem;">All 15 Harmonic Blends &amp; Their Photographic-Negative Counterparts</h3>
+      <!-- Complete 15-Blend Table & 12 Musical Shapes folded cleanly into Progressive Accordions -->
+      <details class="deeper-box">
+        <summary>Go Deeper: All 15 Harmonic Blends &amp; 12 Musical Shapes Reference</summary>
+        <div class="deeper-inner">
+      <h3 style="margin-top:0;">All 15 Harmonic Blends &amp; Their Photographic-Negative Counterparts</h3>
       <p style="color:var(--ink-dim); margin:0 0 0.7rem; max-width:78ch;">
         Every two-element blend carries its own named status in <strong>Creation</strong> and flips into a distinct,
         thematic <strong>Negation</strong> inversion when sung through the reductive realm (for example:
@@ -970,13 +1042,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
 
       <!-- 12 Musical Shapes -->
-      <h3 style="margin-top:2.4rem;">The 12 Musical Shapes of the Grimoire</h3>
+      <h3 style="margin-top:2rem;">The 12 Musical Shapes of the Grimoire</h3>
       <div class="grid-4" id="shapes-grid" style="margin-top:0.9rem;"></div>
+        </div>
+      </details>
     </div>
   </section>
 
   <!-- 07. MULTI-MODAL PLAY STYLES -->
-  <section id="multimodal">
+  <section class="rpg-section" id="multimodal">
     <div class="wrap">
       <span class="eyebrow">07 &middot; Anti-Fatigue Design Philosophy</span>
       <h2>Multi-Modal Play Styles Built to Prevent Systems Fatigue</h2>
@@ -1023,7 +1097,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </section>
 
   <!-- 08. THE DUAL WORLDS LORE BIBLE, MAPS & ART -->
-  <section class="alt" id="lore">
+  <section class="alt rpg-section" id="lore">
     <div class="wrap">
       <span class="eyebrow">08 &middot; Worldbuilding, Lore Bible &amp; Visual Scale</span>
       <h2>The <em>Dual Worlds</em> Lore Bible, Maps &amp; Art</h2>
